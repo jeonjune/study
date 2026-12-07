@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공부 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 조용한 서가 입구. 과목을 고르는 첫 화면
+   IDEA: 지도책(아틀라스)의 목차 펼침면
+   PICTURE: 과목별 큰 카드, 각 카드에 지도·사전·현황 세 칸
+   COLOUR and TYPE: 과목 페이지와 같은 계열 / Noto Serif KR + Noto Sans KR
+   LAYOUT: 제목 → 사용법 한 줄 → 과목 카드 격자 → 공통 원칙 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(24px,3vw,30px)}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--sl)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:14px}
+.lead{color:var(--mute);font-size:18px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<span class="tab">공부 지도</span>
+<h1>큰 그림을 먼저 펼치고, 매일 한 단어씩 채운다</h1>
+<p class="lead">과목마다 세 장으로 정리한다. 전체 구조를 보는 지도, 매일 꺼내 보는 사전, 1년에 한 번 갱신하는 현황.</p>
+</header>
+
+<style>
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;padding-top:0}
+.card{border-top:4px solid var(--ink);background:var(--pn);padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px}
+.card.soon{background:transparent;border:1.5px dashed var(--rule);border-top:4px dashed var(--rule)}
+.card .k{font-size:13px;font-weight:700;color:var(--red)}
+.card.soon .k{color:var(--mute)}
+.card p{font-size:15px;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.three a,.three span{display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:10px 12px;background:var(--bg);border:1px solid var(--rule);text-decoration:none;color:var(--ink);border-radius:6px}
+.three a:hover,.three a:focus-visible{border-color:var(--sl);outline:2px solid var(--sl)}
+.three b{font-size:15px}.three small{font-size:12.5px;color:var(--mute)}
+.three span{color:var(--mute);border-style:dashed}
+@media(max-width:480px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band subjects">
+<article class="card">
+<span class="k">과목 1 · 진행 중</span>
+<h2>개발</h2>
+<p>업계 구조, 개발 방식, 직무, 기술까지. 용어 227개와 실무 흐름 7개.</p>
+<div class="three">
+<a href="dev/index.html"><b>지도</b><small>개발 업계 전체 지도</small></a>
+<a href="dev/dictionary.html"><b>사전</b><small>개발 지식 사전</small></a>
+<a href="dev/trends.html"><b>현황</b><small>2027 개발 업계</small></a>
+</div>
+</article>
+<article class="card soon">
+<span class="k">과목 2 · 준비 중</span>
+<h2>금융·경제</h2>
+<p>돈의 흐름, 금리·물가·환율, 금융 상품, 직장인 세금 상식까지 같은 틀로 정리할 예정.</p>
+<div class="three">
+<span><b>지도</b><small>준비 중</small></span>
+<span><b>사전</b><small>준비 중</small></span>
+<span><b>현황</b><small>준비 중</small></span>
+</div>
+</article>
+</main>
+
+<style>
+.rule{border-top:1px solid var(--rule)}
+.rule ol{padding-left:20px;max-width:70ch;margin:10px 0 0}.rule li{margin-bottom:6px}
+</style>
+<section class="band rule">
+<h2>공부하는 방법</h2>
+<ol>
+<li><b>지도</b>로 그 분야가 어떤 칸들로 이루어져 있는지 먼저 본다.</li>
+<li><b>사전</b>에서 하루 한 단어를 골라, 남의 설명 없이 3문장(뭐냐 · 왜 필요하냐 · 내 생활 어디에 있냐)으로 말해본다.</li>
+<li>막힘없이 말할 수 있으면 체크한다. 막히는 곳은 공식 문서·책으로 깊게 판다.</li>
+<li><b>현황</b>은 1년에 한 번, 최신 자료로 다시 쓴다.</li>
+</ol>
+</section>
+
+<footer class="band" style="font-size:13px;color:var(--mute);border-top:1px solid var(--rule)">
+개인 공부 정리용 사이트다. 용어 풀이는 이해를 돕기 위한 쉬운 설명이며, 금융·경제 내용은 투자 조언이 아니다.
+</footer>
+</body>
+</html>

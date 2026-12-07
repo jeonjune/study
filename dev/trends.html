@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 개발 업계 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 신문 해설면처럼 차분하게, 수치는 출처와 함께
+   IDEA: 연말 특집 '내년을 앞둔 업계 브리핑'
+   PICTURE: 첫 화면의 핵심 변화 5개 수치 띠
+   COLOUR and TYPE: 지도·사전과 같은 계열 / Noto Serif KR + Noto Sans KR
+   LAYOUT: 제목 → 수치 띠 → 섹션별 표와 짧은 해설 → 출처 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:8px}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--sl)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:12px}
+.lead{color:var(--mute);font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 12px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:700}
+.num{text-align:right;white-space:nowrap}
+ul{padding-left:20px;max-width:75ch}li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+section+section{border-top:1px solid var(--rule)}
+.src{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:400}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:24px}
+.strip div{padding:14px 14px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip div:nth-child(even){background:var(--pn)}
+.strip b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(26px,3.4vw,36px);line-height:1.05;color:var(--red)}
+.strip span{display:block;font-size:13.5px;margin-top:6px}
+.strip small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip div{border-bottom:1px solid var(--rule)}}
+@media(max-width:460px){.strip{grid-template-columns:minmax(0,1fr)}.strip div{border-right:0}}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:18px}
+</style>
+<header class="band">
+<nav class="top"><a href="../index.html">← 공부 지도 홈</a><a href="index.html">개발 업계 전체 지도</a><a href="dictionary.html">개발 지식 사전</a></nav>
+<span class="tab">2026년 12월 기준</span>
+<h1>2027년을 앞둔 개발 업계: AI가 코드를 쓰고, 사람은 검증과 판단으로 옮겨간다</h1>
+<p class="lead" style="margin-top:12px">일자리는 신입 쪽부터 줄고, 나랏돈은 AI로 쏠리며, 공공 인프라와 제조 현장에서는 새 수요가 생기고 있다. 핵심 변화 다섯 가지를 수치로 정리했다.</p>
+<div class="strip">
+<div><b>31 → 59%</b><span>업무에서 AI 에이전트를 쓰는 개발자</span><small>2025 → 2026.4, Stack Overflow</small></div>
+<div><b>−67%</b><span>IT·통신 대기업 정규직 신입 공고</span><small>2024 → 2025, 캐치</small></div>
+<div><b>9.42조 원</b><span>과기정통부 2027 AI 예산안 (+84.3%)</span><small>2026.9 정부안</small></div>
+<div><b>+22.5%</b><span>2026 공공 정보보호 예산</span><small>국정자원 화재 후 재해복구 수요</small></div>
+<div><b>+30.1%</b><span>AI팩토리 초기 42개 사업장 생산성</span><small>불량률 −15.5%, 산업통상부</small></div>
+</div>
+</header>
+
+<section class="band">
+<h2>AI 코딩 도구와 에이전트: 병목은 이제 검증이다</h2>
+<p>AI가 코드를 '돕는' 단계를 넘어 '직접 쓰는' 단계로 들어섰다. 에이전트는 목표를 주면 여러 파일을 읽고 고치고 테스트까지 돌리는 AI 도구를 말한다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>조사</th><th>시점 · 규모</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/">Sonar State of Code 2027</a></td><td>2026.11 발표 · 1,026명</td><td>커밋하는 코드의 65%를 AI가 생성하거나 크게 도움 (전년 42%)</td></tr>
+<tr><td>같은 조사</td><td>〃</td><td>76%가 "검증 속도보다 AI가 코드를 만드는 속도가 빠르다"에 동의. 커밋 전 항상 검사한다는 비율은 48% → 39%</td></tr>
+<tr><td>같은 조사</td><td>〃</td><td>고급 AI 도구 비용을 크게 걱정하는 비율 30% → 45%</td></tr>
+<tr><td><a href="https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work/">Stack Overflow 펄스 조사</a></td><td>2026.4 · 약 1,100명</td><td>업무에서 에이전트 사용 31% → 59%, 매일 사용 14% → 37% (2025 대비). 가장 큰 걱정은 정확성과 보안</td></tr>
+</tbody></table></div>
+<ul>
+<li>직접 타이핑하는 시간은 줄고, AI에게 일을 정확히 시키는 능력(요구사항·설계를 글로 쓰는 능력)이 중요해진다.</li>
+<li>AI가 만든 코드를 읽고 틀린 곳·보안 구멍·경계 상황을 잡는 리뷰 능력이 핵심 역량이 된다.</li>
+<li>도구 비용이 커지면서 'AI를 잘 써서 결과를 내는 사람'의 가치가 올라간다.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>채용 시장: 문이 좁아졌고, 준비된 사람이 통과한다</h2>
+<p>국내 채용은 신입과 경력 모두 줄었고, IT·통신 신입이 가장 크게 줄었다. 채용 플랫폼 캐치는 이를 사람들이 회사를 잘 옮기지 않는 '대잔류' 국면으로 부른다 (<a href="https://mobile.newsis.com/view/NISX20260123_0003488227">뉴시스, 2026.1.24</a>).</p>
+<div class="scroll"><table>
+<thead><tr><th>항목</th><th class="num">2024 → 2025</th></tr></thead>
+<tbody>
+<tr><td>대기업 정규직 신입 공고 (전체)</td><td class="num">−43%</td></tr>
+<tr><td>대기업 정규직 경력 공고 (전체)</td><td class="num">−41%</td></tr>
+<tr><td>IT·통신 업종 신입 공고 (899건 → 293건)</td><td class="num">−67%</td></tr>
+<tr><td>제조·생산 업종 신입 공고</td><td class="num">−33%</td></tr>
+</tbody></table></div>
+<ul>
+<li>원인은 경기 불확실성과 AI 확산이 겹친 것으로 분석된다. 기업들은 새로 뽑기보다 기존 인력을 재교육·재배치하고 있다.</li>
+<li>경력 공고도 함께 줄었다. 이직은 '자리가 많아서 골라 가는' 시장이 아니라 '준비된 사람이 좁은 문을 통과하는' 시장이다.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>국내 SI·공공 시장: 돈은 AI와 재해복구로 몰린다</h2>
+<p>공공 SW 시장은 전체 규모가 조금 늘었지만, 돈이 AI와 재해복구 쪽으로 몰리고 기존 구축·유지보수형 SI는 압박을 받는 구조다.</p>
+<p class="src">2026년 공공 정보화 사업, 2,254개 기관 조사 (<a href="https://www.ddaily.co.kr/page/view/2026033116044928985">디지털데일리, 2026.3.31</a>)</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>규모</th><th>전년 대비</th></tr></thead>
+<tbody>
+<tr><td>공공 정보화 사업 전체</td><td>약 6조 4737억 원</td><td>+4.2%</td></tr>
+<tr><td>SW 구축</td><td>약 4조 9700억 원 (이 중 운영·유지보수 약 69%)</td><td>+3.8%</td></tr>
+<tr><td>정보보호</td><td>약 9730억 원 (국정자원 화재 후 재해복구 수요)</td><td>+22.5%</td></tr>
+<tr><td>상용SW·SaaS 구매</td><td>약 4280억 원</td><td>+16.3%</td></tr>
+<tr><td>AI 관련 SW 사업</td><td>약 3900억 원</td><td>약 +37%</td></tr>
+<tr><td>ISP (정보화전략계획)</td><td>약 735억 원 (차세대 사업 준비 신호)</td><td>+23.9%</td></tr>
+</tbody></table></div>
+<ul>
+<li>과기정통부 2027 AI 예산안은 9조 4211억 원(84.3% 증가)이며, 그중 GPU 확보에만 3조 8500억 원이 잡혔다 (<a href="https://www.inews24.com/view/2000526">아이뉴스24</a>). 국회 심의 결과에 따라 최종 금액은 달라질 수 있다.</li>
+<li>업계는 AI 외 일반 SW 예산이 15~20% 줄어 유지보수 품질이 떨어질 수 있다고 우려한다 (<a href="https://www.ddaily.co.kr/page/view/2026100215292065648">디지털데일리, KOSW 포럼</a>).</li>
+<li>같은 포럼에서는 AI가 '단순 기능 SW와 커스터마이징에 기대는 SI형 SW'부터 위협하고, 도메인 지식·데이터·운영 경험이 쌓인 제품이 살아남을 것이라는 진단이 나왔다.</li>
+<li>2025년 9월 국가정보자원관리원 화재 이후 공공 시스템 이중화, 재해복구(DR), 민간 클라우드 활용이 본격 과제가 됐다.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>제조·스마트팩토리·AX: 데이터를 가진 쪽이 앞선다</h2>
+<p>제조 분야는 스마트팩토리(데이터 수집·연결)에서 AX(AI 전환, 제조업 버전은 M.AX)로 한 단계 올라가는 중이다. 공정에 AI를 붙여 생산 계획·품질·설비 제어를 개선하는 것을 뜻한다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>M.AX 얼라이언스</td><td>2025년 9월 출범한 제조·AI기업·대학·연구기관 협력체. 8개월 만에 약 1,500개 기관으로 확대, 11개 분과 운영</td></tr>
+<tr><td>AI팩토리 선도사업</td><td>약 170개 사업장 지원. 먼저 시작한 42개 사업장 점검 결과 평균 생산성 30.1% 상승, 불량률 15.5% 감소</td></tr>
+</tbody></table></div>
+<p class="src">출처: <a href="https://www.motir.go.kr/kor/article/ATCL03465409b/171653/view?pageIndex=1">산업통상부 보도자료, 2026.8.4</a></p>
+<ul>
+<li>제조 AI는 데이터가 있어야 돌아간다. 설비·생산·품질 데이터를 모으고 정리하는 MES가 그 바닥 역할을 한다.</li>
+<li>그래서 MES를 아는 개발자의 쓰임이 구축에서 끝나지 않고, 그 데이터를 AI·분석으로 잇는 일까지 넓어지고 있다.</li>
+<li>다만 정부 수치는 선도 사업장 기준이라 중소 제조 현장 전체의 평균으로 보기는 어렵다.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>뜨는 기술과 직무, 압박받는 쪽</h2>
+<p>위 흐름을 겹쳐 보면 수요가 몰리는 곳은 네 군데다. 아래는 앞 섹션의 수치를 바탕으로 정리한 해석이다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>분야</th><th>왜 뜨나</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>AI 활용·검증</td><td>AI가 코드의 절반 이상을 쓰면서 '잘 시키고 잘 검사하는 사람'이 필요해짐</td><td>AI 생성 코드 65%, 검증 병목 76%</td></tr>
+<tr><td>데이터 엔지니어링</td><td>AI는 정리된 데이터가 있어야 돌아감. 제조·공공 AI 사업 모두 데이터 수집·정제가 먼저</td><td>AI팩토리, 공공 AI SW 사업 +37%</td></tr>
+<tr><td>클라우드·재해복구</td><td>공공 시스템 이중화·DR·민간 클라우드 이전이 본격 과제</td><td>공공 정보보호 예산 +22.5%</td></tr>
+<tr><td>보안</td><td>AI 도구 확산으로 새 보안 위험이 생기고, 공공 DR 수요와 겹침</td><td>에이전트 사용의 최대 걱정이 정확성·보안</td></tr>
+</tbody></table></div>
+<ul>
+<li>요구사항대로 화면과 CRUD를 찍어내는 단순 구현 업무는 AI로 대체되기 가장 쉽다.</li>
+<li>커스터마이징 인력 투입에 기대는 SI 모델은 단가와 물량 압박을 받는다.</li>
+<li>신입 자리가 줄면서 '처음 배우는 기회' 자체가 귀해졌다.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>개발자에게 주는 의미</h2>
+<p>도메인 지식과 데이터를 다룰 줄 아는 개발자는 2027년 흐름에서 유리한 자리에 있다. 반대로 '화면 만드는 사람'에 머물면 AI와 정면으로 경쟁하게 된다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>기회</td><td>제조 AX의 출발점은 현장 데이터다. 도메인 경험에 데이터 처리 능력을 더하면 희소성이 커진다.</td></tr>
+<tr><td>기회</td><td>공공 분야는 AI·클라우드·재해복구 사업이 늘고 있다. 공공 SI 흐름(산출물·감리·보안 점검)에 대한 이해가 강점이 된다.</td></tr>
+<tr><td>기회</td><td>AI 코딩 도구를 실제로 써본 경험을 구체적으로 말할 수 있으면 차별점이 된다.</td></tr>
+<tr><td>위험</td><td>단순 구현 업무는 AI 대체 압박을 가장 먼저 받는다.</td></tr>
+<tr><td>위험</td><td>이직 시장 자체가 보수적이다. 준비 없이 움직이면 선택지가 좁다.</td></tr>
+<tr><td>위험</td><td>AI로 배우면 '아는 느낌'만 남기 쉽다. 검증할 기본기가 없으면 AI 활용도 얼음을 뚫지 못한다.</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px"><b>실행할 작은 행동</b></p>
+<ul>
+<li>가장 느린 쿼리 하나를 골라 EXPLAIN으로 실행 계획 보기</li>
+<li>AI가 쓴 코드를 그대로 커밋하지 않고, 한 번에 한 군데씩 '왜 이렇게 했는지' 설명해보기</li>
+<li>업무 하나가 끝날 때마다 '문제 → 내가 한 일 → 결과(수치)' 세 줄 메모하기</li>
+<li>클라우드나 데이터 파이프라인 중 하나를 골라 작은 개인 프로젝트로 써보기</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>출처</h2>
+<ul class="src" style="font-size:14px">
+<li><a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-2027/">Sonar, State of Code Developer Survey Report 2027</a> (2026.11)</li>
+<li><a href="https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work/">Stack Overflow, Agents on a leash: agentic AI remains mostly monitored at work</a> (2026.5)</li>
+<li><a href="https://mobile.newsis.com/view/NISX20260123_0003488227">뉴시스, 대기업 정규직 신입 채용 공고 43%↓ (캐치 2026 채용 트렌드 리포트)</a> (2026.1)</li>
+<li><a href="https://www.ddaily.co.kr/page/view/2026033116044928985">디지털데일리, 6조4000억원 규모 공공 정보화 사업 큰 장 선다</a> (2026.3)</li>
+<li><a href="https://www.inews24.com/view/2000526">아이뉴스24, [2027 예산안] 과기정통부 내년 AI에 9.4조 투입</a> (2026.9)</li>
+<li><a href="https://www.ddaily.co.kr/page/view/2026100215292065648">디지털데일리, AI 예산 84% 늘어도 SW 기업은 못 큰다 (KOSW 포럼)</a> (2026.10)</li>
+<li><a href="https://www.motir.go.kr/kor/article/ATCL03465409b/171653/view?pageIndex=1">산업통상부, 제조업 AI 대전환(M.AX) 현장에서 성과로 답하다</a> (2026.8)</li>
+</ul>
+<p class="src">2026년 12월 5일 기준으로 정리했다. 1년에 한 번 갱신한다.</p>
+</section>
+
+</body>
+</html>

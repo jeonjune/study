@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발 업계 전체 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 신문 해설면처럼 차분하고 정확하게, 공부용 레퍼런스
+   IDEA: 주간지 특집 "한 장으로 보는 개발 업계" 펼침면
+   PICTURE: 어디서→어떻게→누가→무엇으로 4단 흐름판
+   COLOUR and TYPE: 흰 바탕, 먹색, 빨강 탭, 슬레이트 포인트 / Noto Serif KR + Noto Sans KR
+   LAYOUT: 제목 전폭, 흐름판 전폭, 섹션은 규칙선으로 구분 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--slt:light-dark(#fff,#0c1a21);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:18px;margin:26px 0 10px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}.lead{color:var(--mute);font-size:17px}
+.c{display:inline-block;font-size:13px;padding:2px 9px;border-radius:6px;border:1px solid var(--rule);margin:2px 2px 2px 0;white-space:nowrap}
+.c.me{background:var(--sl);border-color:var(--sl);color:var(--slt)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<style>
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:3px solid var(--ink)}
+.fl{padding:16px 16px 18px;border-right:1px solid var(--rule);position:relative}
+.fl:last-child{border-right:0}
+.fl .q{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:600;line-height:1.1}
+.fl .n{font-size:13px;color:var(--red);font-weight:700}
+.fl .d{font-size:14px;color:var(--mute);margin:6px 0 10px}
+.fl:nth-child(even){background:var(--pn)}
+.fl:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:18px;background:var(--bg);color:var(--red);font-weight:700;width:20px;text-align:center;z-index:1}
+.legend{margin-top:14px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl{border-bottom:1px solid var(--rule)}.fl::after{display:none}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}.fl{border-right:0}}
+</style>
+<header class="band">
+<span class="tab">한 장으로 보는 개발 업계</span>
+<h1>개발은 '어디서, 어떻게, 누가, 무엇으로'의 조합이다</h1>
+<p class="lead" style="margin-top:12px">회사가 돈 버는 방식이 일하는 방식을 정하고, 일하는 방식이 필요한 직무를 정하고, 직무마다 필요한 기술이 다르다. 네 칸을 순서대로 읽으면 업계 전체가 한 줄로 이어진다.</p>
+<div class="flow">
+<div class="fl"><div class="n">1 · 업계</div><div class="q">어디서</div><div class="d">회사가 어떻게 돈 버나, 뭘 만드나</div><span class="c">SI</span><span class="c">SM</span><span class="c">솔루션</span><span class="c">자체 서비스</span><span class="c">SaaS</span><br><span class="c">ERP</span><span class="c">MES</span><span class="c">SCM</span><span class="c">스마트팩토리</span></div>
+<div class="fl"><div class="n">2 · 개발 방식</div><div class="q">어떻게</div><div class="d">무슨 순서, 어떤 스타일로 만드나</div><span class="c">SDLC</span><span class="c">워터폴</span><span class="c">애자일</span><span class="c">스크럼</span><span class="c">칸반</span><br><span class="c">Git</span><span class="c">코드 리뷰</span><span class="c">CI/CD</span></div>
+<div class="fl"><div class="n">3 · 직무</div><div class="q">누가</div><div class="d">어떤 사람들이 나눠 맡나</div><span class="c">기획</span><span class="c">디자인</span><span class="c">개발</span><span class="c">데이터·AI</span><span class="c">인프라·보안·QA</span><span class="c">리드·관리</span></div>
+<div class="fl"><div class="n">4 · 개발 지식</div><div class="q">무엇으로</div><div class="d">어떤 기술과 기초가 받치나</div><span class="c">레이어드</span><span class="c">MSA</span><span class="c">웹</span><span class="c">데이터</span><span class="c">클라우드</span><br><span class="c">CS 기초</span><span class="c">DB</span></div>
+</div>
+</header>
+
+<style>
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-block:1px solid var(--rule);max-width:1240px;margin:0 auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;min-height:36px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pn);outline:2px solid var(--sl)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+</style>
+<nav class="scroll" aria-label="섹션">
+<a href="../index.html">← 공부 지도 홈</a><a href="#biz">1. 업계</a><a href="#system">시스템 종류</a><a href="#process">2. 개발 방식</a><a href="#project">프로젝트 흐름</a><a href="#roles">3. 직무</a><a href="#career">커리어 경로</a><a href="#tech">4. 개발 지식</a><a href="dictionary.html">개발 지식 사전 →</a><a href="trends.html">2027 업계 현황 →</a>
+</nav>
+
+<section class="band" id="biz">
+<span class="tab">1 · 업계</span>
+<h2>회사가 돈 버는 방식이 모든 걸 정한다</h2>
+<p class="lead">같은 '개발자'라도 SI 회사와 자체 서비스 회사는 하루 일과, 문서량, 마감 압박, 쌓이는 경력이 완전히 다르다. 옷으로 비유하면 이해가 빠르다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>형태</th><th>비유</th><th>뜻</th><th>돈 버는 방식</th><th>개발자 생활</th><th>쌓이는 것</th></tr></thead>
+<tbody>
+<tr><td><span class="c">SI</span><br>시스템 통합</td><td>맞춤 정장</td><td>고객사가 원하는 시스템을 주문받아 새로 만들어 납품</td><td>프로젝트 계약금 (보통 입찰·수주)</td><td>마감 압박 크고, 문서·산출물 많고, 고객사 상주 잦음</td><td>여러 업종 도메인, 빠른 실전 경험</td></tr>
+<tr><td><span class="c">SM</span><br>시스템 운영·유지관리</td><td>정장 수선·관리</td><td>이미 만든 시스템을 계속 운영하고 고쳐줌</td><td>월·연 단위 유지보수 계약</td><td>리듬이 안정적, 장애 대응·소규모 수정 반복</td><td>운영 감각, 장애 대응력. 신기술은 적음</td></tr>
+<tr><td><span class="c">솔루션</span><br>패키지</td><td>기성복</td><td>완성품을 미리 만들어 여러 고객사에 판매, 고객별로 일부 고쳐줌(커스터마이징)</td><td>라이선스 판매 + 구축비 + 유지보수비</td><td>제품 개선과 고객 요청 대응이 섞임</td><td>한 제품·도메인을 깊게</td></tr>
+<tr><td><span class="c">자체 서비스</span></td><td>내 옷가게 운영</td><td>회사가 직접 서비스를 운영 (배달·금융·커머스 앱 등)</td><td>사용자 결제, 수수료, 광고</td><td>짧게 만들고 고치는 반복, 지표 중심</td><td>대용량 트래픽, 기술 깊이</td></tr>
+<tr><td><span class="c">SaaS</span></td><td>옷 구독</td><td>솔루션을 설치 없이 인터넷으로 빌려 씀</td><td>월·연 구독료</td><td>여러 고객이 한 시스템을 같이 쓰게 설계(멀티테넌시)</td><td>클라우드, 안정적 운영</td></tr>
+</tbody></table></div>
+<h3>같은 SI라도 고객이 누구냐에 따라 또 다르다</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>고객</th><th>특징</th><th>개발자가 겪는 것</th></tr></thead>
+<tbody>
+<tr><td>공공</td><td>정부·지자체·공기업. 공개 입찰(조달)로 사업자 선정, 표준과 보안 규정 엄격</td><td>전자정부 표준프레임워크, 산출물 문서, 감리, 웹 접근성·보안 점검</td></tr>
+<tr><td>금융</td><td>은행·증권·보험. 안정성과 보안 최우선</td><td>망 분리, 엄격한 배포 절차, 레거시 시스템</td></tr>
+<tr><td>제조</td><td>공장을 가진 기업. 현장 설비·생산 데이터와 연결</td><td>MES, 설비 연동, 실시간 데이터, 현장 사용자 교육</td></tr>
+<tr><td>일반 민간</td><td>유통·서비스·스타트업 등</td><td>요구사항 변동 잦음, 일정이 빠듯한 경우 많음</td></tr>
+</tbody></table></div>
+<p style="color:var(--mute);font-size:14px">흐름 예시: SI로 비슷한 프로젝트를 여러 번 하다가 → 반복되는 부분을 제품으로 묶어 솔루션 회사가 되고 → 그걸 인터넷 구독형으로 바꾸면 SaaS가 된다.</p>
+</section>
+
+<style>
+.isa{display:grid;gap:6px;margin:10px 0 18px}
+.isa div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:10px 14px;background:var(--pn);border-left:4px solid var(--rule)}
+.isa div.hl{border-left-color:var(--sl)}
+.isa b{font-size:15px}.isa span{font-size:14px}.isa i{font-style:normal;font-size:13px;color:var(--mute);text-align:right}
+@media(max-width:600px){.isa div{grid-template-columns:minmax(0,1fr)}.isa i{text-align:left}}
+</style>
+<section class="band" id="system" style="border-top:1px solid var(--rule)">
+<h2>무엇을 만드나: 기업용 시스템의 종류</h2>
+<p class="lead">회사를 사람 몸에 비유하면 각 시스템이 맡은 역할이 보인다. SI·솔루션 회사가 만드는 건 대부분 이 중 하나다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>시스템</th><th>풀네임</th><th>비유</th><th>하는 일</th><th>주로 쓰는 사람</th></tr></thead>
+<tbody>
+<tr><td><span class="c">ERP</span></td><td>전사적 자원관리</td><td>뇌</td><td>회계·인사·구매·재고·영업을 회사 전체 차원에서 한곳에 관리</td><td>본사 경영지원, 재무팀</td></tr>
+<tr><td><span class="c">MES</span></td><td>생산실행시스템</td><td>손발</td><td>작업지시, 생산 실적, 불량·품질, 설비 상태, 원자재 투입과 이력 추적을 실시간 관리</td><td>공장 관리자, 현장 작업자</td></tr>
+<tr><td><span class="c">SCM</span></td><td>공급망 관리</td><td>혈관</td><td>원료 조달부터 제품 배송까지 물류 흐름 계획·관리</td><td>구매·물류팀</td></tr>
+<tr><td><span class="c">WMS</span></td><td>창고 관리</td><td>위장</td><td>창고 입고·출고·적재 위치·재고 실사</td><td>물류센터</td></tr>
+<tr><td><span class="c">CRM</span></td><td>고객 관계 관리</td><td>인맥 수첩</td><td>고객 정보, 영업 기회, 상담 이력</td><td>영업·고객센터</td></tr>
+<tr><td><span class="c">PLM</span></td><td>제품 수명주기 관리</td><td>설계 노트</td><td>제품 설계도·부품 구성(BOM)·변경 이력</td><td>연구·설계팀</td></tr>
+<tr><td><span class="c">그룹웨어</span></td><td>사내 협업 도구</td><td>신경망</td><td>전자결재, 메일, 일정, 게시판</td><td>전 직원</td></tr>
+</tbody></table></div>
+<h3>공장 안에서 시스템이 쌓이는 순서</h3>
+<p>위로 갈수록 '계획과 돈', 아래로 갈수록 '실제 기계'에 가깝다. 시간 단위도 월 → 초로 짧아진다.</p>
+<div class="isa">
+<div><b>ERP</b><span>본사: 이번 달 생산 계획, 원가, 주문</span><i>월·주 단위</i></div>
+<div class="hl"><b>MES</b><span>공장: 오늘 라인별 작업지시, 실적, 불량, 이력 추적</span><i>시간·분 단위</i></div>
+<div><b>SCADA · HMI</b><span>설비 감시: 기계 상태를 화면으로 보고 제어</span><i>초 단위</i></div>
+<div><b>PLC · 센서</b><span>기계 자체: 온도·압력·속도 측정, 모터 제어</span><i>밀리초 단위</i></div>
+</div>
+<h3>'스마트 OO'의 공통 공식</h3>
+<p><b>센서로 데이터 수집 → 시스템에 실시간 축적 → 분석·시각화 → 자동 제어 또는 알람</b>. 이 공식을 어디에 적용하느냐에 따라 이름이 바뀐다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>이름</th><th>적용 대상</th><th>예시</th><th>연결되는 기술</th></tr></thead>
+<tbody>
+<tr><td><span class="c">스마트팩토리</span></td><td>공장</td><td>설비가 실적을 자동으로 올리고, 이상 온도면 알람, 불량 원인 분석</td><td>MES, IoT, 빅데이터, AI 예지보전</td></tr>
+<tr><td><span class="c">스마트팜</span></td><td>농장·온실</td><td>온습도·CO₂·양액 센서로 환기창·관수 자동 제어, 앱으로 원격 확인</td><td>IoT, 제어 시스템, 모바일 앱</td></tr>
+<tr><td><span class="c">스마트시티</span></td><td>도시</td><td>교통 신호 최적화, 에너지·안전 모니터링</td><td>빅데이터, GIS, 클라우드</td></tr>
+<tr><td><span class="c">스마트물류</span></td><td>창고·배송</td><td>자동 분류, 로봇 피킹, 배송 경로 최적화</td><td>WMS, 알고리즘, 로봇</td></tr>
+<tr><td><span class="c">디지털 트윈</span></td><td>현실 시설 전체</td><td>공장을 컴퓨터 안에 똑같이 복제해 미리 시뮬레이션</td><td>3D, 실시간 데이터, 시뮬레이션</td></tr>
+</tbody></table></div>
+</section>
+
+<style>
+.sdlc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.st{background:var(--pn);padding:12px;border-top:3px solid var(--sl)}
+.st b{display:block;font-size:15px}.st .w{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.st .o{font-size:13px;line-height:1.5}
+.st .o::before{content:"산출물";display:block;font-size:12px;color:var(--red);font-weight:700}
+@media(max-width:980px){.sdlc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.sdlc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process" style="border-top:3px solid var(--ink)">
+<span class="tab">2 · 개발 방식</span>
+<h2>어떤 방식이든 이 여섯 단계는 거친다</h2>
+<p class="lead">SDLC(소프트웨어 개발 생명주기)는 집 짓기 순서와 같다. 방법론이 달라도 단계 자체는 같고, '한 번에 도느냐, 여러 번 나눠 도느냐'만 다르다.</p>
+<div class="sdlc">
+<div class="st"><b>1. 요구사항 분석</b><div class="w">고객이 뭘 원하나 듣고 정리</div><div class="o">요구사항 정의서, 현행 업무 분석서</div></div>
+<div class="st"><b>2. 설계</b><div class="w">화면·구조·DB 설계도 그리기</div><div class="o">화면 설계서, ERD, 테이블 정의서, 아키텍처 정의서</div></div>
+<div class="st"><b>3. 구현</b><div class="w">실제 코딩</div><div class="o">소스 코드, 프로그램 목록, 단위 테스트</div></div>
+<div class="st"><b>4. 테스트</b><div class="w">제대로 되는지 검증</div><div class="o">테스트 시나리오, 통합·성능 테스트 결과서</div></div>
+<div class="st"><b>5. 배포·이행</b><div class="w">실제 사용자에게 오픈</div><div class="o">이행 계획서, 데이터 이관, 사용자 교육 자료</div></div>
+<div class="st"><b>6. 유지보수</b><div class="w">운영하며 고치고 개선</div><div class="o">운영 매뉴얼, 장애 보고서, 변경 요청서</div></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">산출물 이름은 회사·사업마다 조금씩 다르다. 공공 SI는 특히 문서를 많이 요구한다.</p>
+
+<h3>방법론: 여섯 단계를 어떻게 돌리나</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>방법론</th><th>방식</th><th>장점</th><th>단점</th><th>잘 맞는 곳</th></tr></thead>
+<tbody>
+<tr><td><span class="c">워터폴</span></td><td>폭포처럼 한 방향. 분석 끝 → 설계 끝 → 개발 끝 → 테스트. 뒤로 잘 안 돌아감</td><td>일정·예산·범위가 명확, 문서로 책임 소재 분명</td><td>마지막에 "이게 아닌데"가 나오면 고치는 비용이 큼</td><td>공공·SI·대형 계약</td></tr>
+<tr><td><span class="c">애자일</span></td><td>작게 만들고 보여주고 고치기를 짧게 반복</td><td>요구사항 변화에 빠르게 대응</td><td>총비용·완료 시점 예측이 어려움</td><td>자체 서비스, 스타트업</td></tr>
+<tr><td><span class="c">스크럼</span></td><td>애자일 실천법. 2주 안팎의 '스프린트' 반복, 매일 짧은 회의(데일리 스크럼), 할 일 목록(백로그), 끝나면 회고</td><td>리듬이 생기고 진행 상황이 잘 보임</td><td>회의가 형식적이면 오히려 부담</td><td>팀 단위 서비스 개발</td></tr>
+<tr><td><span class="c">칸반</span></td><td>할 일 / 진행 중 / 완료 칸에 카드 옮기기. 동시 진행 개수 제한</td><td>단순하고 흐름이 한눈에 보임</td><td>장기 계획 세우기엔 약함</td><td>운영·유지보수, 소규모 팀</td></tr>
+<tr><td><span class="c">하이브리드</span></td><td>큰 틀은 워터폴(계약·마일스톤), 개발 단계 안에서는 짧게 반복</td><td>계약 관리와 유연성 둘 다</td><td>어정쩡하면 둘의 단점만 남음</td><td>현실의 많은 회사</td></tr>
+</tbody></table></div>
+
+<p style="margin-top:22px;font-size:15px">Git, 코드 리뷰, CI/CD, 테스트, 브랜치 전략, 기술 부채, 레거시 같은 개발 습관·도구 용어는 <a href="dictionary.html" style="color:var(--sl);font-weight:700">개발 지식 사전</a>의 '일하는 방식' 묶음에 모여 있다.</p>
+</section>
+
+<style>
+.tl{list-style:none;padding:0;margin:16px 0 0;border-left:3px solid var(--ink)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl b{font-size:16px}.tl .who{display:block;font-size:13px;color:var(--sl);font-weight:500;margin-top:2px}
+.tl p{font-size:14.5px;margin:4px 0 0}
+</style>
+<section class="band" id="project" style="border-top:1px solid var(--rule)">
+<h2>프로젝트 하나가 흘러가는 모습: 공공 MES 구축 사업 예시</h2>
+<p class="lead">업계·방식·직무가 실제로 어떻게 맞물리는지 한 줄로 보면 이렇다. 공공 SI 사업 기준이며, 민간은 입찰·감리 단계가 더 가볍다.</p>
+<ol class="tl">
+<li><b>제안요청서(RFP) 공고</b><span class="who">발주처 · 영업 · PM</span><p>고객 기관이 "이런 시스템 만들어줄 회사 구함"을 공개. 범위·예산·기간·요구사항이 적혀 있다.</p></li>
+<li><b>제안서 작성 · 입찰</b><span class="who">영업 · PM · 아키텍트 · 시니어 개발자</span><p>우리 회사가 어떻게 만들지, 인력은 누구인지 제안. 기술 평가와 가격으로 사업자가 정해진다.</p></li>
+<li><b>계약 · 착수 보고</b><span class="who">PM · PMO · 발주처</span><p>일정, 인력, 산출물 목록, 보고 체계를 확정하고 공식 시작.</p></li>
+<li><b>분석</b><span class="who">PM · 기획자 · PL · AA · 현업 담당자</span><p>현장 인터뷰로 현행 업무 파악, 요구사항 정의서 확정. 여기서 범위를 잘못 잡으면 뒤에서 다 터진다.</p></li>
+<li><b>설계</b><span class="who">AA · TA · DA · 디자이너 · PL</span><p>화면 설계서, ERD, 아키텍처, 설비 연동 방식 결정.</p></li>
+<li><b>개발</b><span class="who">PL · 프론트엔드 · 백엔드 · 퍼블리셔</span><p>파트별로 나눠 구현. PL이 진척과 코드 품질을 챙기고 PM이 전체 일정을 본다.</p></li>
+<li><b>테스트</b><span class="who">QA · 개발자 · 현업 담당자</span><p>단위 → 통합 → 성능 → 사용자 테스트. 공공은 보안 취약점·웹 접근성 점검도 한다.</p></li>
+<li><b>이행 · 오픈</b><span class="who">PM · 개발자 · 인프라 담당 · DBA</span><p>운영 서버 배포, 기존 데이터 이관, 현장 사용자 교육, 실제 가동.</p></li>
+<li><b>검수 · 감리</b><span class="who">발주처 · 감리 법인 · PM</span><p>계약대로 만들었는지 제3자가 점검. 지적 사항을 보완해야 대금이 지급된다.</p></li>
+<li><b>하자보수 → SM 전환</b><span class="who">유지보수 담당 개발자</span><p>보통 일정 기간 무상 하자보수 후, 별도 유지보수(SM) 계약으로 넘어간다.</p></li>
+</ol>
+</section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px}
+.rc{border-top:3px solid var(--ink);padding-top:10px}
+.rc h4{margin:0 0 8px;font-size:17px}
+.rc dl{margin:0}.rc dt{font-weight:700;font-size:14.5px;margin-top:8px}
+.rc dd{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.rc dt.me::after{content:"";font-size:11px;font-weight:500;background:var(--sl);color:var(--slt);padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+</style>
+<section class="band" id="roles" style="border-top:3px solid var(--ink)">
+<span class="tab">3 · 직무</span>
+<h2>한 서비스를 만드는 데 필요한 사람들</h2>
+<p class="lead">회사 규모가 작을수록 한 사람이 여러 역할을 겸한다. 특히 PM이라는 말은 SI에서는 Project Manager(일정·예산·고객 관리), 서비스 회사에서는 Product Manager(무엇을 왜 만들지 결정)로 뜻이 다르다.</p>
+<div class="rg">
+<div class="rc"><h4>기획 · 무엇을 만들까</h4><dl>
+<dt>PO (Product Owner)</dt><dd>서비스의 주인. 기능 우선순위를 최종 결정</dd>
+<dt>Product Manager</dt><dd>시장과 사용자를 보고 제품 방향과 목표 지표를 정함</dd>
+<dt>서비스 기획자</dt><dd>화면 흐름(스토리보드), 기능 정의서, 정책 작성. 한국 회사에 특히 많은 직무</dd></dl></div>
+<div class="rc"><h4>디자인 · 어떻게 보이고 느껴질까</h4><dl>
+<dt>UX 디자이너</dt><dd>사용자가 헷갈리지 않게 흐름과 구조를 설계, 사용성 테스트</dd>
+<dt>UI 디자이너</dt><dd>버튼·색·글꼴·아이콘 등 눈에 보이는 화면 제작</dd>
+<dt>프로덕트 디자이너</dt><dd>UX와 UI를 함께 하는 요즘 흔한 직함</dd>
+<dt>웹 퍼블리셔</dt><dd>디자인 시안을 HTML/CSS로 옮김. 프론트엔드와 경계가 겹침</dd></dl></div>
+<div class="rc"><h4>개발 · 실제로 만들기</h4><dl>
+<dt>프론트엔드</dt><dd>브라우저 화면과 동작. React, TypeScript 등</dd>
+<dt>백엔드</dt><dd>서버, API, DB, 비즈니스 로직. Java/Spring 등</dd>
+<dt>풀스택</dt><dd>프론트와 백엔드를 모두. 작은 회사에서 흔함</dd>
+<dt>앱 개발자</dt><dd>iOS(Swift), 안드로이드(Kotlin), 크로스플랫폼(Flutter 등)</dd>
+<dt>게임 · 임베디드</dt><dd>게임 엔진(Unity 등), 기기 안에 들어가는 프로그램(C/C++)</dd></dl></div>
+<div class="rc"><h4>데이터 · AI</h4><dl>
+<dt>데이터 엔지니어</dt><dd>데이터를 모으고 옮기고 정리하는 파이프라인 구축. 백엔드에서 넘어가기 쉬운 편</dd>
+<dt>데이터 분석가</dt><dd>SQL·통계·시각화로 "왜 이런 결과가 나왔나"에 답함</dd>
+<dt>데이터 사이언티스트</dt><dd>통계·머신러닝 모델로 예측. 수학 비중 높음</dd>
+<dt>ML 엔지니어</dt><dd>AI 모델을 실제 서비스에 붙이고 운영</dd></dl></div>
+<div class="rc"><h4>인프라 · 보안 · 품질</h4><dl>
+<dt>DevOps · 클라우드 엔지니어</dt><dd>배포 자동화, 클라우드(AWS 등) 구성·관리</dd>
+<dt>SRE</dt><dd>서비스가 죽지 않게 안정성·장애 대응 담당</dd>
+<dt>시스템 엔지니어</dt><dd>서버·OS·네트워크 장비를 직접 다룸</dd>
+<dt>DBA</dt><dd>DB 성능 튜닝, 백업, 장애 관리 전문</dd>
+<dt>보안 엔지니어 · 모의해킹</dt><dd>막는 쪽과 일부러 뚫어보며 취약점을 찾는 쪽</dd>
+<dt>QA</dt><dd>테스트 설계, 버그 발견, 품질 검증</dd></dl></div>
+<div class="rc"><h4>리드 · 설계 · 관리</h4><dl>
+<dt>PL (Project/Part Leader)</dt><dd>개발자 몇 명을 묶은 파트 반장. 실제 개발 진행과 코드 품질 담당</dd>
+<dt>Project Manager</dt><dd>프로젝트 총괄. 일정·인력·예산·고객 협의·산출물</dd>
+<dt>PMO</dt><dd>대형 사업에서 여러 PM을 관리·지원하는 조직. 공공사업에 많음</dd>
+<dt>AA · TA · DA</dt><dd>어플리케이션·기술(서버/네트워크)·데이터 구조를 설계하는 아키텍트</dd>
+<dt>테크 리드</dt><dd>팀의 기술 방향을 정하는 실력자 대표. 관리보다 기술</dd>
+<dt>EM (Engineering Manager)</dt><dd>개발자의 성장·평가·채용을 챙기는 팀장</dd>
+<dt>CTO</dt><dd>회사 기술 총책임자</dd></dl></div>
+</div>
+</section>
+
+<style>
+.tracks{display:grid;gap:12px;margin-top:14px}
+.tk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.tk>b{font-size:15px;padding-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{background:var(--pn);padding:6px 12px;font-size:14px}
+.steps i{font-style:normal;color:var(--red);font-weight:700}
+@media(max-width:600px){.tk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="career" style="border-top:1px solid var(--rule)">
+<h2>커리어는 보통 두 갈래로 나뉜다</h2>
+<p class="lead">주니어 → 미들 → 시니어까지는 같이 가다가, 시니어 즈음에서 '계속 손으로 만들 것인가, 사람과 일을 굴릴 것인가'로 갈린다. 연차는 회사마다 크게 다른 대략적인 감이다.</p>
+<div class="tracks">
+<div class="tk"><b>공통 구간</b><div class="steps"><span>주니어 (대략 1–3년)</span><i>→</i><span>미들 (대략 4–7년)</span><i>→</i><span>시니어 · PL</span></div></div>
+<div class="tk"><b>기술 트랙</b><div class="steps"><span>테크 리드</span><i>→</i><span>아키텍트 · 수석</span><i>→</i><span>CTO</span></div></div>
+<div class="tk"><b>관리 트랙</b><div class="steps"><span>PM · EM</span><i>→</i><span>팀장 · 본부장</span><i>→</i><span>CTO · 임원</span></div></div>
+</div>
+<p style="margin-top:16px">도메인 전문가라는 세 번째 길도 있다. 제조·금융·공공처럼 특정 업종의 업무를 깊이 아는 개발자는 기술 트랙이든 관리 트랙이든 몸값이 오른다.</p>
+</section>
+
+<style>
+.layers{display:grid;gap:8px;margin:14px 0 20px}
+.ly{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 16px;background:var(--pn)}
+.ly.base{background:transparent;border:2px solid var(--ink)}
+.ly>b{font-size:16px}.ly>b small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ly ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 16px}
+.ly li{font-size:14px}.ly li b{font-weight:700}
+.ly li.me b{color:var(--sl)}.ly li.me b::after{content:" ●";font-size:10px;vertical-align:2px}
+@media(max-width:600px){.ly{grid-template-columns:minmax(0,1fr)}}
+.more{grid-column:1/-1;border-top:1px dashed var(--rule);margin-top:4px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sl);list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--sl);border-radius:50%;font-size:15px;line-height:1}
+.more[open] summary::before{content:"−"}
+.more summary:focus-visible{outline:2px solid var(--sl);outline-offset:2px}
+.more summary small{font-weight:400;color:var(--mute)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 22px;padding:4px 0 10px}
+.gl div{border-left:2px solid var(--rule);padding-left:10px}
+.gl div.me{border-left-color:var(--sl)}
+.gl b{display:block;font-size:14.5px}
+.gl div.me b{color:var(--sl)}.gl div.me b::after{content:" ●";font-size:10px;vertical-align:2px}
+.gl span{display:block;font-size:14px;line-height:1.55}
+.gl i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
+.gl i::before{content:"비유 · ";color:var(--red);font-weight:700}
+.tools{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.tools button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.tools button:hover,.tools button:focus-visible{background:var(--pn);outline:2px solid var(--sl)}
+</style>
+<section class="band" id="tech" style="border-top:3px solid var(--ink)">
+<span class="tab">4 · 개발 지식</span>
+<h2>기술은 건물처럼 아래층이 위층을 받친다</h2>
+<p class="lead">맨 위는 사용자가 만지는 결과물, 맨 아래는 어떤 분야든 공통으로 필요한 기초 체력이다. 층 안쪽의 '골목 수준' 개념은 따로 정리한 <a href="dictionary.html" style="color:var(--sl);font-weight:700">개발 지식 사전</a>에서 본다.</p>
+<div class="layers">
+<div class="ly"><b>만드는 분야<small>사용자가 직접 만짐</small></b><ul>
+<li><b>웹</b> · 브라우저로 쓰는 서비스, 프론트+백엔드</li>
+<li><b>모바일 앱</b> · iOS, 안드로이드</li>
+<li><b>게임</b> · 게임 엔진, 그래픽, 물리</li>
+<li><b>임베디드</b> · 가전·자동차·설비 안의 프로그램</li></ul></div>
+<div class="ly"><b>데이터 · AI<small>쌓인 데이터를 쓸모 있게</small></b><ul>
+<li><b>빅데이터</b> · 기존 도구로 감당 안 되는 크고 빠르고 다양한 데이터</li>
+<li><b>데이터 파이프라인</b> · 수집 → 저장 → 가공 흐름 (Kafka, Spark 등)</li>
+<li><b>데이터 분석</b> · SQL, 통계, 시각화</li>
+<li><b>머신러닝 · 딥러닝</b> · 데이터로 규칙을 스스로 학습</li></ul></div>
+<div class="ly"><b>인프라<small>서비스가 올라가는 땅</small></b><ul>
+<li><b>리눅스 서버 배포</b> · nginx, Tomcat, MariaDB, Redis 구성</li>
+<li><b>클라우드</b> · 서버를 빌려 쓰기 (AWS, Azure, NCP 등)</li>
+<li><b>컨테이너 · DevOps</b> · Docker, Kubernetes, CI/CD</li>
+<li><b>보안</b> · 인증, 암호화, 취약점 대응</li></ul></div>
+<div class="ly base"><b>CS 기초<small>모든 층의 바닥</small></b><ul>
+<li><b>컴퓨터 구조</b> · CPU·메모리가 실제로 일하는 방식</li>
+<li><b>운영체제</b> · 프로그램 여러 개를 동시에 굴리는 관리자</li>
+<li><b>네트워크</b> · 컴퓨터끼리 데이터를 주고받는 규칙 (HTTP, TCP/IP)</li>
+<li><b>자료구조</b> · 데이터를 정리해두는 서랍 정리법</li>
+<li><b>알고리즘</b> · 문제를 푸는 순서, 그리고 그 속도(시간복잡도)</li>
+<li><b>데이터베이스</b> · 데이터 창고와 설계(정규화, SQL)</li></ul></div>
+</div>
+
+<style>
+.dict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;border:2px solid var(--ink);margin-top:8px}
+.dict b{font-family:"Noto Serif KR",serif;font-size:22px;display:block}
+.dict span{font-size:14.5px;color:var(--mute)}
+.dict a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:6px;white-space:nowrap}
+.dict a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+@media(max-width:600px){.dict{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="dict"><div><b>개발 지식 사전</b><span>지도의 칸과 맞춘 6개 묶음(만드는 기술, 데이터, 인프라·통신·보안, CS 기초, 일하는 방식, 도메인)에 용어 227개와 실무 흐름 7개. 검색·분류·'설명 가능' 체크·오늘의 용어 뽑기 기능이 있다.</span></div><a href="dictionary.html">사전 열기 →</a></div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--rule)">
+<div class="dict"><div><b>시간 렌즈: 이 지도는 지금 어떻게 움직이고 있나</b><span>지도는 사진이고 업계는 영상이다. AI 코딩 에이전트 확산, 신입 채용 감소, 공공 예산의 AI 쏠림, 제조 AX처럼 2027년을 앞둔 변화는 따로 정리해 1년에 한 번 갱신한다.</span></div><a href="trends.html">2027 현황 열기 →</a></div>
+</section>
+
+
+
+<footer class="band" style="border-top:1px solid var(--rule);font-size:13px;color:var(--mute)">
+용어 정의와 직무 구분은 회사마다 다르게 쓰이는 경우가 많다. 이 지도는 큰 흐름을 잡기 위한 정리이며, 연차·산출물 이름 등은 대략적인 예시다.
+</footer>
+
+</body>
+</html>
