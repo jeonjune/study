@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융·경제 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 경제면 해설 특집처럼 차분하게, 원리 중심
+   IDEA: 신문 경제면의 '돈의 흐름' 도해 펼침면
+   PICTURE: 가계·기업·은행·한국은행·정부·금융시장·해외를 잇는 돈의 흐름도
+   COLOUR and TYPE: 개발 과목과 같은 계열 / Noto Serif KR + Noto Sans KR
+   LAYOUT: 제목 → 돈의 흐름도 → 4부 12칸 로드맵 → 금리 한 번의 파급 → 기본 순서 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--slt:light-dark(#fff,#0c1a21);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px);max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(23px,3vw,30px);margin-bottom:8px}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--sl)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:12px}
+.lead{color:var(--mute);font-size:17px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding:12px max(5vw,16px);max-width:1180px;margin:0 auto;border-bottom:1px solid var(--rule)}
+nav.top a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+section+section{border-top:1px solid var(--rule)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="이동"><a href="../index.html">← 공부 지도 홈</a><a href="dictionary.html">금융·경제 사전</a><a href="trends.html">2027 경제 현황</a><a href="#roadmap">12칸 로드맵</a><a href="#ripple">금리의 파급</a></nav>
+
+<style>
+.flowfig{margin-top:22px;border-top:3px solid var(--ink);padding-top:10px}
+.flowfig svg{width:100%;height:auto;display:block}
+.flowfig .nd rect{fill:var(--pn);stroke:var(--ink);stroke-width:1.2}
+.flowfig .nd.me rect{fill:var(--sl);stroke:var(--sl)}
+.flowfig .nd text{fill:var(--ink);font-family:"Noto Sans KR",sans-serif}
+.flowfig .nd.me text{fill:var(--slt)}
+.flowfig .nm{font-size:19px;font-weight:700}
+.flowfig .sb{font-size:13px;opacity:.85}
+.flowfig .ed{stroke:var(--mute);stroke-width:1.6;fill:none}
+.flowfig .lb{font-size:13.5px;fill:var(--ink);font-family:"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.flowfig .lb.r{fill:var(--red)}
+.flowlist{display:none;list-style:none;padding:0;margin:14px 0 0}
+.flowlist li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.flowlist b{color:var(--sl)}
+.cap{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:680px){.flowfig svg{display:none}.flowlist{display:block}}
+</style>
+<header class="band">
+<span class="tab">과목 2 · 금융·경제</span>
+<h1>돈은 일곱 주인 사이를 돈다. 나는 그중 '가계'다</h1>
+<p class="lead" style="margin-top:12px">금리, 물가, 환율, 주가, 세금은 따로 노는 뉴스가 아니라 하나의 흐름에서 나온 숫자다. 흐름을 먼저 보고, 그 안에서 내 돈을 지키고 불리고 설계하는 순서로 배운다.</p>
+<figure class="flowfig" style="margin-left:0;margin-right:0">
+<svg viewBox="0 0 1000 630" role="img" aria-labelledby="ft fd">
+<title id="ft">돈의 흐름도</title>
+<desc id="fd">한국은행은 기준금리로 은행 금리를 움직이고, 가계와 기업은 은행에 예금하고 대출받는다. 가계는 기업에 소비로 돈을 내고 월급과 배당을 받는다. 가계는 금융시장에 투자하고 기업은 금융시장에서 자금을 조달한다. 가계는 정부에 세금과 연금보험료를 내고 연금과 공공서비스를 받는다. 기업은 해외와 수출입을 하며 이것이 환율에 영향을 준다.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" style="fill:var(--mute)"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" style="fill:var(--red)"/></marker>
+</defs>
+<path class="ed" d="M500 92 L500 182" marker-end="url(#ahr)" style="stroke:var(--red)"/>
+<path class="ed" d="M218 312 L412 236" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ed" d="M588 236 L782 312" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ed" d="M218 336 L782 336" marker-end="url(#ah)"/>
+<path class="ed" d="M782 360 L218 360" marker-end="url(#ah)"/>
+<path class="ed" d="M195 382 L412 438" marker-end="url(#ah)"/>
+<path class="ed" d="M588 438 L805 382" marker-end="url(#ah)"/>
+<path class="ed" d="M130 382 L130 575 L412 575" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ed" d="M870 382 L870 545" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text class="lb r" x="514" y="142">기준금리</text>
+<text class="lb" x="262" y="258">예금 · 대출</text>
+<text class="lb" x="672" y="258">대출 · 예금</text>
+<text class="lb" x="500" y="328" text-anchor="middle">소비 (물건·서비스 값)</text>
+<text class="lb" x="500" y="381" text-anchor="middle">월급 · 배당</text>
+<text class="lb" x="214" y="436">투자</text>
+<text class="lb" x="214" y="454">(주식·채권·ETF)</text>
+<text class="lb" x="696" y="436">자금 조달</text>
+<text class="lb" x="148" y="512">세금 · 연금보험료</text>
+<text class="lb" x="148" y="530">⇄ 연금 · 공공서비스</text>
+<text class="lb" x="856" y="470" text-anchor="end">수출 · 수입</text>
+<text class="lb r" x="856" y="488" text-anchor="end">→ 환율</text>
+<g class="nd"><rect x="400" y="22" width="200" height="70" rx="6"/><text class="nm" x="500" y="52" text-anchor="middle">한국은행</text><text class="sb" x="500" y="76" text-anchor="middle">돈의 양과 기준금리</text></g>
+<g class="nd"><rect x="412" y="184" width="176" height="70" rx="6"/><text class="nm" x="500" y="214" text-anchor="middle">은행</text><text class="sb" x="500" y="238" text-anchor="middle">돈을 모아 빌려줌</text></g>
+<g class="nd me"><rect x="42" y="300" width="176" height="82" rx="6"/><text class="nm" x="130" y="334" text-anchor="middle">가계 (나)</text><text class="sb" x="130" y="358" text-anchor="middle">일하고 쓰고 모음</text></g>
+<g class="nd"><rect x="782" y="300" width="176" height="82" rx="6"/><text class="nm" x="870" y="334" text-anchor="middle">기업</text><text class="sb" x="870" y="358" text-anchor="middle">만들어 팔고 월급 줌</text></g>
+<g class="nd"><rect x="412" y="410" width="176" height="70" rx="6"/><text class="nm" x="500" y="440" text-anchor="middle">금융시장</text><text class="sb" x="500" y="464" text-anchor="middle">주식·채권 거래</text></g>
+<g class="nd"><rect x="412" y="545" width="176" height="70" rx="6"/><text class="nm" x="500" y="575" text-anchor="middle">정부</text><text class="sb" x="500" y="599" text-anchor="middle">세금 걷고 쓰고 연금</text></g>
+<g class="nd"><rect x="782" y="545" width="176" height="70" rx="6"/><text class="nm" x="870" y="575" text-anchor="middle">해외</text><text class="sb" x="870" y="599" text-anchor="middle">수출·수입</text></g>
+</svg>
+<ul class="flowlist">
+<li><b>한국은행 → 은행</b> 기준금리를 정하면 은행의 예금·대출 금리가 따라 움직인다.</li>
+<li><b>가계 ⇄ 은행</b> 예금하면 이자를 받고, 대출받으면 이자를 낸다.</li>
+<li><b>기업 ⇄ 은행</b> 기업도 은행에서 빌려 공장·설비에 쓴다.</li>
+<li><b>가계 ⇄ 기업</b> 가계는 소비로 돈을 내고, 기업은 월급·배당으로 돌려준다.</li>
+<li><b>가계 → 금융시장 → 기업</b> 가계가 주식·채권을 사면 그 돈이 기업의 사업 자금이 된다.</li>
+<li><b>가계 ⇄ 정부</b> 세금·연금보험료를 내고, 공공서비스·연금으로 돌려받는다.</li>
+<li><b>기업 ⇄ 해외</b> 수출·수입으로 달러가 오가며 환율이 움직인다.</li>
+</ul>
+<figcaption class="cap">파란 칸이 나다. 이 과목은 '가계' 칸에서 출발해 화살표를 하나씩 따라가며 배운다.</figcaption>
+</figure>
+</header>
+
+<style>
+.parts{display:grid;gap:22px;margin-top:16px}
+.part{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;border-top:3px solid var(--ink);padding-top:12px}
+.part>div:first-child b{display:block;font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.2}
+.part>div:first-child span{font-size:14px;color:var(--mute)}
+.part>div:first-child a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;margin-top:6px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.mod{background:var(--pn);padding:12px 14px 14px}
+.mod .n{font-size:12.5px;font-weight:700;color:var(--red)}
+.mod h3{margin:2px 0 4px;font-size:17px}
+.mod .q{font-size:14px;margin:0 0 8px}
+.mod .kw{display:flex;flex-wrap:wrap;gap:4px}
+.mod .kw span{font-size:12.5px;border:1px solid var(--rule);background:var(--bg);padding:1px 8px;border-radius:5px}
+@media(max-width:700px){.part{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="roadmap">
+<span class="tab">4부 12칸</span>
+<h2>바닥을 알고, 지키고, 불리고, 설계한다</h2>
+<p class="lead">순서에 이유가 있다. 금리가 왜 움직이는지 알아야 예금·대출이 보이고, 내 돈이 새는 곳을 막아야 투자할 돈이 생기며, 상품을 알아야 집과 노후를 설계할 수 있다.</p>
+<div class="parts">
+
+<div class="part"><div><b>1부 · 경제의 바닥</b><span>뉴스 속 숫자가 왜 움직이나</span><br><a href="dictionary.html#econ">사전에서 보기 →</a></div><div class="mods">
+<article class="mod"><span class="n">01</span><h3>돈과 물가</h3><p class="q">같은 만 원으로 왜 작년보다 덜 살까?</p><div class="kw"><span>화폐</span><span>인플레이션</span><span>구매력</span><span>명목·실질</span></div></article>
+<article class="mod"><span class="n">02</span><h3>경제가 움직이는 원리</h3><p class="q">한국은행은 왜 금리를 올리고 내릴까?</p><div class="kw"><span>경기 순환</span><span>기준금리</span><span>환율</span><span>GDP</span></div></article>
+</div></div>
+
+<div class="part"><div><b>2부 · 내 돈 지키기</b><span>들어오고 나가는 돈 관리</span><br><a href="dictionary.html#protect">사전에서 보기 →</a></div><div class="mods">
+<article class="mod"><span class="n">03</span><h3>월급과 현금흐름</h3><p class="q">세전 연봉과 통장에 찍히는 돈은 왜 다를까?</p><div class="kw"><span>급여명세서</span><span>4대보험</span><span>원천징수</span><span>예산</span><span>비상금</span></div></article>
+<article class="mod"><span class="n">04</span><h3>은행·금리·대출</h3><p class="q">얼마까지, 어떤 조건으로 빌릴 수 있을까?</p><div class="kw"><span>예금·적금</span><span>단리·복리</span><span>상환 방식</span><span>신용점수</span><span>DSR</span></div></article>
+<article class="mod"><span class="n">05</span><h3>세금과 절세</h3><p class="q">같은 돈을 벌어도 세금을 덜 내는 합법적인 길은?</p><div class="kw"><span>연말정산</span><span>소득·세액공제</span><span>ISA</span><span>연금저축·IRP</span></div></article>
+</div></div>
+
+<div class="part"><div><b>3부 · 내 돈 불리기</b><span>위험을 알고 수익을 고른다</span><br><a href="dictionary.html#grow">사전에서 보기 →</a></div><div class="mods">
+<article class="mod"><span class="n">06</span><h3>투자의 원리</h3><p class="q">저축과 투자는 뭐가 다르고, 위험은 왜 피할 수 없을까?</p><div class="kw"><span>위험과 수익</span><span>분산</span><span>복리와 시간</span><span>투자 심리</span><span>금융 사기</span></div></article>
+<article class="mod"><span class="n">07</span><h3>주식</h3><p class="q">주식을 산다는 건 무엇을 사는 걸까?</p><div class="kw"><span>주주</span><span>주가</span><span>배당</span><span>재무제표 기초</span></div></article>
+<article class="mod"><span class="n">08</span><h3>ETF·펀드</h3><p class="q">종목을 고르지 않고 시장 전체를 사는 방법은?</p><div class="kw"><span>지수</span><span>분산투자</span><span>운용보수</span><span>환노출·환헤지</span></div></article>
+<article class="mod"><span class="n">09</span><h3>채권과 기타 자산</h3><p class="q">금리가 오르면 채권 값은 왜 떨어질까?</p><div class="kw"><span>채권</span><span>금</span><span>리츠</span><span>가상자산의 위험</span></div></article>
+</div></div>
+
+<div class="part"><div><b>4부 · 인생 설계</b><span>집, 노후, 전체 그림</span><br><a href="dictionary.html#life">사전에서 보기 →</a></div><div class="mods">
+<article class="mod"><span class="n">10</span><h3>주거와 부동산</h3><p class="q">전세·월세·매매 중 무엇이, 언제 유리할까?</p><div class="kw"><span>전세·월세</span><span>청약</span><span>주택담보대출</span><span>LTV</span><span>정책대출</span></div></article>
+<article class="mod"><span class="n">11</span><h3>연금</h3><p class="q">노후 소득은 어떤 층으로 쌓일까?</p><div class="kw"><span>국민연금</span><span>퇴직연금 DB·DC</span><span>IRP</span><span>개인연금</span></div></article>
+<article class="mod"><span class="n">12</span><h3>자산 관리 종합</h3><p class="q">목표별로 돈을 어떻게 나눠 담을까?</p><div class="kw"><span>자산 배분</span><span>리밸런싱</span><span>목표별 계좌</span><span>장기투자</span></div></article>
+</div></div>
+
+</div>
+</section>
+
+<style>
+.chain{list-style:none;padding:0;margin:16px 0 0;counter-reset:c;display:grid;gap:8px}
+.chain li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;background:var(--pn);counter-increment:c}
+.chain li::before{content:counter(c);font-family:"Noto Serif KR",serif;font-size:24px;line-height:1;color:var(--red)}
+.chain b{display:block;font-size:16px}
+.chain span{font-size:14.5px;color:var(--mute)}
+.warn{font-size:14px;border-left:3px solid var(--red);padding-left:10px;margin-top:14px;max-width:80ch}
+</style>
+<section class="band" id="ripple">
+<span class="tab">흐름 읽기 연습</span>
+<h2>기준금리가 0.25%p 오르면 생기는 일</h2>
+<p class="lead">흐름도의 화살표를 따라가면 숫자 하나가 생활 전체로 번지는 길이 보인다. 아래는 교과서적인 경향이다.</p>
+<ol class="chain">
+<li><div><b>은행 금리가 따라 오른다</b><span>예금 이자는 조금 늘고, 변동금리 대출 이자는 더 많이 오른다.</span></div></li>
+<li><div><b>빌리는 비용이 커진다</b><span>가계는 대출과 소비를 줄이고, 기업은 설비 투자를 미룬다.</span></div></li>
+<li><div><b>물가 오름세가 누그러진다</b><span>수요가 줄면 가격을 올리기 어려워진다. 한국은행이 노리는 효과가 이것이다.</span></div></li>
+<li><div><b>채권 값이 내려간다</b><span>새로 나오는 채권이 이자를 더 주니, 이미 있던 낮은 이자 채권은 싸게 팔아야 한다.</span></div></li>
+<li><div><b>주식에는 부담이 된다</b><span>기업의 이자 비용이 늘고, 예금이라는 대안의 매력이 커진다.</span></div></li>
+<li><div><b>환율에도 영향을 준다</b><span>다른 나라보다 금리가 높아지면 원화를 찾는 돈이 늘어 원화 가치가 오르는 쪽으로 작용하기 쉽다.</span></div></li>
+</ol>
+<p class="warn">실제 시장은 기대, 해외 금리, 경기 상황이 겹쳐 이 순서대로 움직이지 않을 때가 많다. 원리를 아는 것은 '왜 그렇게 됐는지' 해석하는 도구이지, 미래를 맞히는 공식이 아니다.</p>
+</section>
+
+<style>
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px;counter-reset:o}
+.order div{border-top:3px solid var(--sl);padding:10px 12px;background:var(--pn);counter-increment:o}
+.order div::before{content:counter(o) "단계";display:block;font-size:12.5px;font-weight:700;color:var(--sl)}
+.order b{display:block;font-size:16px}.order span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band">
+<h2>흔히 권하는 돈 관리 순서</h2>
+<p class="lead">재무 교육에서 공통으로 권하는 큰 순서다. 개인 상황(소득, 빚, 가족, 목표)에 따라 달라지므로 출발점으로만 쓴다.</p>
+<div class="order">
+<div><b>현금흐름 파악</b><span>한 달에 얼마 들어오고 어디로 나가는지</span></div>
+<div><b>비상금</b><span>갑자기 돈이 필요할 때 빚지지 않을 여유분</span></div>
+<div><b>고금리 빚 정리</b><span>카드 할부·현금서비스처럼 이자가 비싼 빚부터</span></div>
+<div><b>절세 계좌 활용</b><span>같은 투자라도 세금을 덜 내는 그릇에</span></div>
+<div><b>장기 분산 투자</b><span>목표 기간에 맞춰 나눠 담고 오래 둔다</span></div>
+</div>
+</section>
+
+<footer class="band" style="font-size:13px;color:var(--mute);border-top:1px solid var(--rule)">
+공부 정리용 페이지이며 투자·세무·법률 조언이 아니다. 제도와 숫자는 바뀌므로 실제 결정 전에는 금융기관·국세청·관계 기관의 최신 안내를 확인한다. 최신 수치는 <a href="trends.html">2027 경제 현황</a>에 기준 날짜와 함께 정리한다.
+</footer>
+</body>
+</html>
