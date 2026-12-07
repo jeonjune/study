@@ -8,7 +8,7 @@ study-map/
 ├── README.md
 └── dev/                과목 1: 개발
     ├── index.html      개발 업계 전체 지도
-    ├── dictionary.html 개발 지식 사전 (용어 227개, 흐름 7개)
+    ├── dictionary.html 개발 지식 사전 (용어 230개, 흐름 8개)
     └── trends.html     2027 개발 업계 현황 (2026년 12월 기준)
 ```
 
