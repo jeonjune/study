@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1100px;margin:0 auto}
 h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
 h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(24px,3vw,30px)}
@@ -58,14 +58,14 @@ p{margin:0 0 12px;max-width:68ch}a{color:var(--sl)}
 <a href="dev/trends.html"><b>현황</b><small>2027 개발 업계</small></a>
 </div>
 </article>
-<article class="card soon">
-<span class="k">과목 2 · 준비 중</span>
+<article class="card">
+<span class="k">과목 2 · 진행 중</span>
 <h2>금융·경제</h2>
-<p>돈의 흐름, 금리·물가·환율, 금융 상품, 직장인 세금 상식까지 같은 틀로 정리할 예정.</p>
+<p>돈의 흐름부터 월급, 대출, 세금, 투자, 집, 연금까지 4부 12칸. 용어 113개와 실무 흐름 7개.</p>
 <div class="three">
-<span><b>지도</b><small>준비 중</small></span>
-<span><b>사전</b><small>준비 중</small></span>
-<span><b>현황</b><small>준비 중</small></span>
+<a href="finance/index.html"><b>지도</b><small>금융·경제 지도</small></a>
+<a href="finance/dictionary.html"><b>사전</b><small>금융·경제 사전</small></a>
+<a href="finance/trends.html"><b>현황</b><small>2027 경제 현황</small></a>
 </div>
 </article>
 </main>

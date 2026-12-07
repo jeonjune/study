@@ -6,10 +6,14 @@
 study-map/
 ├── index.html          홈: 과목 고르기
 ├── README.md
-└── dev/                과목 1: 개발
-    ├── index.html      개발 업계 전체 지도
-    ├── dictionary.html 개발 지식 사전 (용어 230개, 흐름 8개)
-    └── trends.html     2027 개발 업계 현황 (2026년 12월 기준)
+├── dev/                과목 1: 개발
+│   ├── index.html      개발 업계 전체 지도
+│   ├── dictionary.html 개발 지식 사전 (용어 230개, 흐름 8개)
+│   └── trends.html     2027 개발 업계 현황 (2026년 12월 기준)
+└── finance/            과목 2: 금융·경제
+    ├── index.html      금융·경제 지도 (돈의 흐름도, 4부 12칸)
+    ├── dictionary.html 금융·경제 사전 (용어 113개, 흐름 7개)
+    └── trends.html     2027 경제 현황 (2026년 12월 7일 기준)
 ```
 
 새 과목은 `finance/`처럼 폴더를 하나 만들고 같은 세 파일을 넣은 뒤, 홈(`index.html`)에 카드를 추가한다.

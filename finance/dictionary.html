@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융·경제 사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 매일 펼쳐 보는 공부용 사전, 차분하고 정확하게
+   IDEA: 손때 묻은 단어장. 표제어, 뜻풀이, 비유, 외운 단어 체크
+   PICTURE: 상단의 진도 막대(설명 가능 n / 전체)와 오늘의 용어 카드
+   COLOUR and TYPE: 지도와 같은 계열. 흰 바탕, 먹색, 빨강 탭, 슬레이트 / Noto Serif KR + Noto Sans KR
+   LAYOUT: 진도·도구 줄 → 분류 칩 → 분류별 용어 카드 격자 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#56636c,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb0cf);--slt:light-dark(#fff,#0c1a21);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dce1,#2b3b43);--ok:light-dark(#1f7a4d,#5cc795)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(22px,2.6vw,28px)}
+p{margin:0 0 10px;max-width:70ch}
+a{color:var(--sl)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:12px}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:6px}
+.lead{color:var(--mute);font-size:17px}
+.prog{border-top:3px solid var(--ink);padding-top:12px}
+.prog .num{font-family:"Noto Serif KR",serif;font-size:clamp(36px,5vw,52px);font-weight:600;line-height:1}
+.prog .num small{font-size:18px;color:var(--mute);font-family:"Noto Sans KR",sans-serif;font-weight:400}
+.bar{height:12px;background:var(--pn);margin:10px 0 6px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sl);width:0;transition:width .4s}
+.prog .note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+<span class="tab">금융·경제 사전</span>
+<div class="top">
+<div>
+<h1>뉴스 속 단어를 내 통장의 언어로</h1>
+<p class="lead" style="margin-top:12px">금융·경제 지도를 확대한 사전이다. 대분류는 지도의 4부와 맞춰져 있다. 용어마다 한 줄 뜻과 비유가 있고, 남의 설명 없이 3문장으로 말할 수 있게 되면 체크한다.</p>
+<p style="font-size:14px"><a href="../index.html">← 공부 지도 홈</a> · <a href="index.html">← 금융·경제 지도</a> · <a href="trends.html">2027 경제 현황 →</a></p>
+</div>
+<div class="prog" aria-live="polite">
+<div class="num"><span id="kn">0</span><small> / <span id="tot">0</span> 설명 가능</small></div>
+<div class="bar"><i id="barFill"></i></div>
+<div class="note">체크는 이 브라우저에만 저장된다. 다른 기기에서는 따로 체크해야 한다.</div>
+</div>
+</div>
+</header>
+
+<style>
+.ctrl{position:relative;display:grid;gap:12px;padding-top:0;padding-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 280px;min-height:44px;font-size:16px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.search:focus-visible{outline:3px solid var(--sl);outline-offset:1px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;font-size:14px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--sl)}
+.btn[aria-pressed=true]{background:var(--sl);border-color:var(--sl);color:var(--slt)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:20px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--sl);outline-offset:1px}
+.chips small{opacity:.7;margin-left:4px}
+.today{display:none;border:2px solid var(--red);padding:14px 16px;background:var(--bg)}
+.today.on{display:block}
+.today .lab{font-size:13px;font-weight:700;color:var(--red)}
+.today b{font-family:"Noto Serif KR",serif;font-size:24px;display:block;margin:2px 0 4px}
+.today p{margin:0 0 4px;font-size:15px}.today .an{color:var(--mute);font-size:14px}
+.today .q{margin-top:8px;font-size:14px;background:var(--pn);padding:8px 10px}
+</style>
+<section class="band ctrl" aria-label="찾기와 거르기">
+<div class="row">
+<input id="q" class="search" type="search" placeholder="용어나 뜻으로 찾기 (예: 복리, DSR, ETF)" aria-label="용어 검색">
+<button type="button" class="btn pri" id="pick">오늘의 용어 뽑기</button>
+<button type="button" class="btn" id="todo" aria-pressed="false">아직 못 한 것만</button>
+<a class="btn" href="#flows" style="display:inline-flex;align-items:center;text-decoration:none">흐름 모음 ↓</a>
+</div>
+<div id="chips" style="display:grid;gap:8px"></div>
+<div class="today" id="today" aria-live="polite"></div>
+</section>
+
+<style>
+.big{margin-top:34px}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--ink);color:var(--bg);padding:12px 16px}
+.bh h2{font-size:clamp(22px,2.8vw,28px)}
+.bh .map{font-size:13px;opacity:.75}
+.bh .cnt{margin-left:auto;font-size:14px;font-weight:700}
+.chips.sub button{min-height:36px;font-size:13px;border-style:dashed}
+.grp{border-top:1px solid var(--rule);margin-top:18px;padding-top:12px}
+.grp h3{font-size:19px;margin:0}
+.grp header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}
+.grp header .cnt{font-size:14px;color:var(--mute)}
+.grp .gd{color:var(--mute);font-size:15px;margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.t{position:relative;padding:12px 14px 12px 14px;background:var(--pn);border-left:3px solid transparent;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}
+.t.me{border-left-color:var(--sl)}
+.t.k{background:light-dark(#e6f4ec,#173126)}
+.t.flash{outline:3px solid var(--red)}
+.t h4{margin:0;font-size:16px;line-height:1.35}
+.t.me h4 .dot{color:var(--sl);font-size:11px;vertical-align:2px;margin-left:4px}
+.t .d{grid-column:1/-1;font-size:14.5px;margin-top:4px;line-height:1.55}
+.t .a{grid-column:1/-1;font-size:13.5px;color:var(--mute);margin-top:3px}
+.t .a::before{content:"비유 · ";color:var(--red);font-weight:700}
+.t .w{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:3px}
+.t .w::before{content:"어디서 · ";color:var(--sl);font-weight:700}
+.ck{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);cursor:pointer;min-height:32px;white-space:nowrap}
+.ck input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;margin:0}
+.t.k .ck{color:var(--ok);font-weight:700}
+.empty{padding:30px 0;color:var(--mute);font-size:16px}
+</style>
+<main class="band" id="list" style="padding-top:0"></main>
+
+<style>
+.flows{border-top:3px solid var(--ink)}
+.fw{margin-top:28px}
+.fw h3{font-size:18px;margin:0 0 4px}
+.fw .why{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px 0;align-items:stretch;list-style:none;padding:0;margin:0;counter-reset:s}
+.ch li{display:flex;align-items:stretch}
+.ch li .s{background:var(--pn);padding:10px 12px;min-width:118px;max-width:220px;border-top:3px solid var(--sl);counter-increment:s}
+.ch li .s::before{content:counter(s);display:block;font-size:12px;font-weight:700;color:var(--red)}
+.ch li .s b{display:block;font-size:14.5px;line-height:1.35}
+.ch li .s span{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+.ch li:not(:last-child)::after{content:"→";display:flex;align-items:center;padding:0 6px;color:var(--red);font-weight:700}
+.fw .pt{font-size:14px;margin:10px 0 0;padding-left:10px;border-left:2px solid var(--red);max-width:80ch}
+.fw.hl .ch li .s{border-top-color:var(--red)}
+@media(max-width:600px){.ch{flex-direction:column}.ch li{flex-direction:column}.ch li .s{max-width:none}.ch li:not(:last-child)::after{content:"↓";padding:2px 0 2px 14px;justify-content:flex-start}}
+</style>
+<section class="band flows" id="flows">
+<span class="tab">흐름 모음</span>
+<h2>돈이 실제로 지나가는 순서</h2>
+<p class="lead" style="color:var(--mute)">용어를 외우는 것보다, 내 돈이 어떤 단계를 거치는지 알면 처음 보는 서류도 읽힌다.</p>
+
+<div class="fw hl">
+<h3>월급이 통장에 들어오기까지</h3>
+<p class="why">세전 연봉과 실수령액 사이에서 일어나는 일</p>
+<ol class="ch">
+<li><div class="s"><b>연봉 계약</b><span>세전 금액으로 정함</span></div></li>
+<li><div class="s"><b>월 급여 계산</b><span>기본급 + 수당</span></div></li>
+<li><div class="s"><b>4대보험 공제</b><span>국민연금·건강·고용보험 본인 몫</span></div></li>
+<li><div class="s"><b>세금 원천징수</b><span>소득세·지방소득세를 미리 뗌</span></div></li>
+<li><div class="s"><b>실수령액 입금</b><span>통장에 찍히는 돈</span></div></li>
+<li><div class="s"><b>다음 해 연말정산</b><span>1년 치 세금을 다시 맞춤</span></div></li>
+</ol>
+<p class="pt">연봉 인상률보다 급여명세서의 공제 항목 변화를 같이 봐야 실제로 손에 쥐는 돈이 보인다. 국민연금 보험료율 인상 같은 제도 변화도 여기서 드러난다.</p>
+</div>
+
+<div class="fw">
+<h3>기준금리가 내 대출 이자로 오기까지</h3>
+<p class="why">뉴스의 금리 결정이 매달 상환액이 되는 길</p>
+<ol class="ch">
+<li><div class="s"><b>금통위 결정</b><span>기준금리 인상·인하</span></div></li>
+<li><div class="s"><b>시장금리 반응</b><span>국채·은행채 금리가 먼저 움직임</span></div></li>
+<li><div class="s"><b>은행 조달비용</b><span>코픽스 등 지수가 바뀜</span></div></li>
+<li><div class="s"><b>대출 금리 산정</b><span>기준 + 가산 − 우대</span></div></li>
+<li><div class="s"><b>변경 주기 도래</b><span>변동금리는 정해진 주기에 반영</span></div></li>
+<li><div class="s"><b>월 상환액 변화</b><span>이자 부담이 늘거나 줄어듦</span></div></li>
+</ol>
+<p class="pt">고정금리는 이 길이 막혀 있어 당장은 영향이 없다. 변동금리라면 내 대출의 금리 변경 주기를 알고 있어야 한다.</p>
+</div>
+
+<div class="fw">
+<h3>대출을 받기까지</h3>
+<p class="why">한도와 금리가 정해지는 순서</p>
+<ol class="ch">
+<li><div class="s"><b>소득·재직 확인</b><span>갚을 능력의 바탕</span></div></li>
+<li><div class="s"><b>신용점수 조회</b><span>금리와 승인 여부에 영향</span></div></li>
+<li><div class="s"><b>한도 계산</b><span>DSR(소득 대비 상환액), 주택은 LTV(집값 대비)</span></div></li>
+<li><div class="s"><b>금리 결정</b><span>기준금리 + 가산 − 우대</span></div></li>
+<li><div class="s"><b>상환 방식 선택</b><span>원리금균등·원금균등·만기일시</span></div></li>
+<li><div class="s"><b>실행</b><span>계좌로 입금, 상환 시작</span></div></li>
+</ol>
+<p class="pt">한도는 '얼마가 필요한가'가 아니라 '소득으로 얼마를 갚을 수 있는가'로 정해진다. 그래서 집을 살 계획이 있다면 소득과 기존 대출부터 정리한다.</p>
+</div>
+
+<div class="fw">
+<h3>주식 한 주가 오가는 길</h3>
+<p class="why">매수 버튼을 누른 뒤 일어나는 일</p>
+<ol class="ch">
+<li><div class="s"><b>증권 계좌</b><span>일반·ISA·연금 등 어떤 계좌인지에 따라 세금이 다름</span></div></li>
+<li><div class="s"><b>매수 주문</b><span>가격과 수량 지정</span></div></li>
+<li><div class="s"><b>체결</b><span>거래소에서 매도 주문과 맞물림</span></div></li>
+<li><div class="s"><b>결제 (T+2)</b><span>2영업일 뒤 돈과 주식이 주인 바뀜</span></div></li>
+<li><div class="s"><b>보유</b><span>배당, 주주총회 의결권</span></div></li>
+<li><div class="s"><b>매도</b><span>차익에 대한 세금은 계좌·시장별로 다름</span></div></li>
+</ol>
+<p class="pt">같은 주식이라도 어느 계좌에서 샀느냐에 따라 세금이 달라진다. 상품보다 그릇(계좌)을 먼저 고르는 이유다.</p>
+</div>
+
+<div class="fw">
+<h3>ETF가 지수를 따라가는 길</h3>
+<p class="why">시장 전체를 한 번에 사는 구조</p>
+<ol class="ch">
+<li><div class="s"><b>지수 선택</b><span>예: 코스피200, S&P500</span></div></li>
+<li><div class="s"><b>운용사가 종목 매입</b><span>지수 구성대로 담음</span></div></li>
+<li><div class="s"><b>ETF 상장</b><span>주식처럼 거래소에서 거래</span></div></li>
+<li><div class="s"><b>유동성공급자(LP)</b><span>사고팔 호가를 꾸준히 제공</span></div></li>
+<li><div class="s"><b>보수 차감</b><span>매일 조금씩 비용이 빠짐</span></div></li>
+<li><div class="s"><b>분배금</b><span>담긴 종목의 배당·이자를 나눠줌</span></div></li>
+</ol>
+<p class="pt">같은 지수를 따라가는 ETF가 여러 개라면 총보수, 추적오차, 거래량, 환헤지 여부를 비교해 고른다.</p>
+</div>
+
+<div class="fw">
+<h3>연말정산이 돌아가는 길</h3>
+<p class="why">1년 치 세금을 다시 맞추는 절차</p>
+<ol class="ch">
+<li><div class="s"><b>1~12월 원천징수</b><span>월급마다 세금을 미리 냄</span></div></li>
+<li><div class="s"><b>간소화 자료 공개</b><span>보통 1월, 홈택스에서 공제 자료 조회</span></div></li>
+<li><div class="s"><b>공제 신고서 제출</b><span>회사에 자료 제출</span></div></li>
+<li><div class="s"><b>회사가 계산</b><span>결정세액 산출</span></div></li>
+<li><div class="s"><b>정산</b><span>보통 2~3월 급여에 환급 또는 추가 징수</span></div></li>
+</ol>
+<p class="pt">환급액이 크다는 건 미리 많이 냈다는 뜻이지 돈을 번 게 아니다. 공제 항목을 미리 알고 1년 동안 챙기는 게 핵심이다.</p>
+</div>
+
+<div class="fw hl">
+<h3>집을 사기까지</h3>
+<p class="why">자금 계획부터 등기까지</p>
+<ol class="ch">
+<li><div class="s"><b>자금 계획</b><span>모은 돈 + 대출 가능 금액</span></div></li>
+<li><div class="s"><b>집 구하기</b><span>청약 또는 매매</span></div></li>
+<li><div class="s"><b>대출 심사</b><span>LTV·DSR로 한도 확인</span></div></li>
+<li><div class="s"><b>계약 · 잔금</b><span>계약금 → 중도금 → 잔금</span></div></li>
+<li><div class="s"><b>소유권 이전 등기</b><span>취득세 납부</span></div></li>
+<li><div class="s"><b>보유</b><span>매년 재산세 등 보유세</span></div></li>
+</ol>
+<p class="pt">대출 가능 금액을 먼저 알아야 볼 수 있는 집의 범위가 정해진다. 정책대출은 소득·자산 요건과 조건이 자주 바뀌니 그해 기준을 확인한다.</p>
+</div>
+
+</section>
+
+<style>
+.how{background:var(--pn)}
+.how ol{margin:6px 0 0;padding-left:20px;max-width:70ch}.how li{margin-bottom:6px}
+</style>
+<section class="band how">
+<h2>3문장 테스트</h2>
+<ol>
+<li><b>이게 뭐냐</b> — 한 문장으로 정의한다.</li>
+<li><b>왜 필요하냐</b> — 이게 없으면 무슨 문제가 생기는지 말한다.</li>
+<li><b>내 생활 어디에 있냐</b> — 내 급여명세서, 통장, 계좌, 계약서에서 찾아본다.</li>
+</ol>
+<p style="margin-top:10px">세 문장이 막힘없이 나오면 체크한다. 막히는 문장이 바로 모르는 부분이다. 하루 한 개면 넉 달 안에 한 바퀴를 돈다.</p>
+</section>
+
+<footer class="band" style="font-size:13px;color:var(--mute);border-top:1px solid var(--rule)">
+공부 정리용이며 투자·세무·법률 조언이 아니다. 용어 풀이는 이해를 돕기 위한 쉬운 설명이고, 세율·한도·요건은 해마다 바뀔 수 있으니 실제 결정 전에는 금융기관과 관계 기관의 최신 안내를 확인한다.
+</footer>
+
+<script>{
+const C=[
+{id:"money",n:"돈과 물가",g:"돈이 무엇이고, 왜 시간이 지나면 가치가 줄어드는지"},
+{id:"macro",n:"경제가 움직이는 원리",g:"금리·환율·성장률이 서로 어떻게 연결되는지"},
+{id:"salary",n:"월급과 현금흐름",g:"세전과 세후 사이에서 빠지는 것, 그리고 들어오고 나가는 돈의 관리"},
+{id:"bank",n:"은행·금리·대출",g:"맡기고 빌리는 돈의 규칙. 얼마를, 어떤 조건으로"},
+{id:"tax",n:"세금과 절세",g:"같은 돈을 벌어도 세금이 달라지는 합법적인 그릇들"},
+{id:"invest",n:"투자의 원리",g:"위험과 수익의 관계, 그리고 사람이 흔히 빠지는 함정"},
+{id:"stock",n:"주식",g:"회사의 조각을 산다는 것의 의미"},
+{id:"etf",n:"ETF·펀드",g:"종목을 고르지 않고 시장을 통째로 사는 방법"},
+{id:"asset",n:"채권과 기타 자산",g:"주식 말고 돈을 담는 그릇들, 그리고 그 위험"},
+{id:"house",n:"주거와 부동산",g:"전세·월세·매매, 그리고 보증금을 지키는 법"},
+{id:"pension",n:"연금",g:"노후 소득을 쌓는 세 층"},
+{id:"plan",n:"자산 관리 종합",g:"목표별로 나눠 담고, 오래 두고, 비중을 지킨다"}
+];
+const G=[
+{id:"econ",n:"1부 · 경제의 바닥",m:"지도 01~02",c:["money","macro"]},
+{id:"protect",n:"2부 · 내 돈 지키기",m:"지도 03~05",c:["salary","bank","tax"]},
+{id:"grow",n:"3부 · 내 돈 불리기",m:"지도 06~09",c:["invest","stock","etf","asset"]},
+{id:"life",n:"4부 · 인생 설계",m:"지도 10~12",c:["house","pension","plan"]}
+];
+const T=[
+["money","화폐","물건과 바꿀 수 있다고 모두가 믿고 쓰는 교환 수단. 값을 재는 자, 가치를 저장하는 그릇 역할도 한다","모두가 인정하는 교환권"],
+["money","통화량","시중에 돌아다니는 돈의 양. 물건보다 돈이 빨리 늘면 돈 한 장의 가치가 떨어지기 쉽다","시장에 풀린 상품권 수"],
+["money","물가 · 소비자물가지수(CPI)","여러 상품·서비스 가격의 평균 수준. 가계가 자주 사는 품목 묶음의 가격 변화로 잰다","장바구니 평균 가격"],
+["money","인플레이션","물가가 전반적으로 계속 오르는 현상. 같은 돈으로 살 수 있는 양이 줄어든다","조금씩 녹는 얼음 돈"],
+["money","디플레이션","물가가 전반적으로 계속 내리는 현상. 사람들이 소비를 미루면서 경기가 얼어붙을 수 있어 반갑기만 한 일은 아니다","다음 주가 더 싸니 오늘은 안 사기"],
+["money","구매력","일정한 돈으로 실제로 살 수 있는 상품·서비스의 양","만 원으로 채울 수 있는 장바구니 크기"],
+["money","근원물가","변동이 큰 식료품·에너지를 뺀 물가. 날씨나 유가에 흔들리지 않는 기본 추세를 볼 때 쓴다","일시적 세일을 뺀 정가 흐름"],
+["money","명목 vs 실질","겉으로 보이는 숫자 vs 물가 상승을 뺀 실제 가치. 실질금리 ≈ 명목금리 − 물가상승률","연봉 인상률 vs 물가를 감안한 체감 인상"],
+["money","기대인플레이션","사람들이 앞으로 물가가 얼마나 오를 거라 예상하는지. 임금 협상과 가격 결정에 영향을 줘서 실제 물가를 끌어올리기도 한다","내년에 오를 거라 믿으면 지금 미리 올림"],
+
+["macro","경기 순환","경제가 확장 → 정점 → 수축 → 저점을 반복하는 흐름","사계절"],
+["macro","GDP · 경제성장률","한 나라에서 일정 기간 새로 만든 상품·서비스 가치의 합과, 그게 전년보다 얼마나 늘었는지","나라 전체의 연 매출과 매출 증가율"],
+["macro","한국은행 · 금융통화위원회","돈을 발행하고 물가 안정을 지키는 중앙은행. 금통위가 정기 회의에서 기준금리를 결정한다","경제의 온도 조절기"],
+["macro","기준금리","한국은행이 정하는 대표 금리. 은행의 예금·대출 금리가 이를 출발점으로 움직인다","모든 금리의 기준 눈금"],
+["macro","통화정책 (긴축 · 완화)","금리를 올려 돈줄을 죄는 것과 내려 돈을 푸는 것. 물가가 뜨거우면 긴축, 경기가 차가우면 완화","수도꼭지 잠그기와 열기"],
+["macro","재정정책","정부가 세금과 지출을 늘리거나 줄여 경기를 조절하는 것","정부가 직접 지갑을 열고 닫기"],
+["macro","환율","두 나라 돈의 교환 비율. 원/달러 환율이 오르면 1달러를 사는 데 원화가 더 든다, 즉 원화 가치가 떨어진 것","외국 돈의 가격표"],
+["macro","경상수지","수출입, 해외 투자 수익 등으로 외국과 주고받은 돈의 차이. 흑자면 달러가 들어와 원화 강세 요인이 된다","나라의 가계부 수지"],
+["macro","국채 금리 · 시장금리","정부가 돈을 빌릴 때 주는 이자와, 시장에서 매일 거래되며 정해지는 금리. 기준금리 기대를 먼저 반영해 움직인다","시장이 매기는 돈의 사용료"],
+
+["salary","세전 vs 세후 (실수령액)","계약서에 적힌 연봉과, 세금·보험료를 떼고 통장에 들어오는 돈","정가와 실제 손에 쥐는 돈"],
+["salary","급여명세서","지급 항목(기본급, 수당)과 공제 항목(세금, 4대보험)을 적은 표. 내 돈이 어디로 빠지는지 보는 첫 자료","월급의 영수증"],
+["salary","4대보험","국민연금, 건강보험(장기요양 포함), 고용보험, 산재보험. 산재보험은 회사가 전액 내고 나머지는 대부분 회사와 나눠 낸다","사회가 함께 드는 보험 묶음"],
+["salary","원천징수","회사가 월급을 줄 때 세금을 미리 떼서 대신 내는 것. 1년 치는 연말정산으로 다시 맞춘다","미리 내는 세금 할부"],
+["salary","포괄임금제","연장·야간근로 수당 등을 미리 월급에 포함해 정하는 방식. 실제 일한 시간과 어긋날 수 있어 계약서의 포함 범위를 확인해야 한다","수당을 묶어 판 세트 메뉴"],
+["salary","퇴직금","1년 이상 일한 근로자가 퇴직할 때 받는 돈. 계속근로 1년마다 30일분 이상의 평균임금","근속에 대한 적립 보상"],
+["salary","현금흐름","일정 기간 들어온 돈과 나간 돈의 흐름. 자산보다 먼저 봐야 할 기본 지표","수도관의 들어오는 물과 나가는 물"],
+["salary","고정비 vs 변동비","매달 거의 같은 비용(월세, 통신비, 보험료) vs 달마다 달라지는 비용(식비, 쇼핑). 줄일 때는 고정비부터 보는 게 효과가 크다","구독료와 장보기"],
+["salary","비상금","실직·병원비처럼 갑자기 돈이 필요할 때 빚지지 않고 꺼낼 수 있는 돈. 흔히 생활비 몇 달 치를 권한다","집 안의 소화기"],
+["salary","선저축 (먼저 모으고 쓰기)","쓰고 남은 돈을 모으지 않고, 월급날 저축부터 빼고 나머지로 생활하는 방식","월급날 자동이체로 먼저 떼어놓기"],
+
+["bank","예금 vs 적금","목돈을 한 번에 맡기기 vs 매달 나눠 넣기. 적금은 넣은 기간만큼만 이자가 붙어 표시 금리보다 실제 이자가 적다","통째로 맡기기와 할부로 모으기"],
+["bank","단리 vs 복리","원금에만 이자가 붙음 vs 이자에도 이자가 붙음. 기간이 길수록 차이가 크게 벌어진다","눈덩이를 굴리느냐 마느냐"],
+["bank","예금자보호제도","금융회사가 망해도 1인당 한 금융회사에서 원금과 이자를 합쳐 일정 한도까지 보호하는 제도. 2025년 9월부터 한도 1억 원","은행 망해도 받는 안전망"],
+["bank","이자소득세","예금 이자에 붙는 세금. 일반적으로 15.4%(소득세 14% + 지방소득세 1.4%)를 떼고 준다","이자의 수수료처럼 빠지는 세금"],
+["bank","고정금리 vs 변동금리","대출 기간 내내 금리가 같음 vs 일정 주기마다 시장금리에 맞춰 바뀜","약정 요금제와 실시간 요금제"],
+["bank","코픽스 (COFIX)","은행들이 돈을 조달하는 데 드는 비용을 모은 지수. 변동금리 대출의 기준금리로 많이 쓴다","은행의 원가표"],
+["bank","가산금리 · 우대금리","기준금리 위에 은행이 더하는 금리와, 급여이체·카드 실적 같은 조건을 채우면 깎아주는 금리","기본 요금 + 할증 − 할인"],
+["bank","원리금균등 · 원금균등 · 만기일시","매달 같은 금액 갚기 / 원금을 같은 금액씩 갚아 초반 부담이 큼 / 이자만 내다 만기에 원금 한꺼번에","나눠 갚는 세 가지 방식"],
+["bank","신용점수","빚을 잘 갚을 사람인지 매긴 점수. 연체, 대출·카드 이용 이력으로 정해지고 대출 한도와 금리에 영향을 준다","금융 세계의 성적표"],
+["bank","DSR (총부채원리금상환비율)","연소득 대비 모든 대출의 1년 원리금 상환액 비율. 일정 규모 이상 대출은 은행권 40% 이내 규제가 대표적이다","월급 중 빚 갚는 데 쓰는 몫"],
+["bank","스트레스 DSR","앞으로 금리가 오를 수 있다고 가정해 가산금리를 얹어 한도를 계산하는 방식. 실제 금리보다 한도가 줄어든다","비 올 걸 대비해 넉넉히 잡는 계산"],
+["bank","중도상환수수료","대출을 만기 전에 갚을 때 내는 수수료. 보통 일정 기간이 지나면 없어지거나 줄어든다","약정 위약금"],
+
+["tax","소득세 · 누진세율","소득에 붙는 세금. 소득이 많을수록 구간별로 더 높은 세율이 적용된다","계단식 요금"],
+["tax","과세표준","세율을 곱하는 기준 금액. 번 돈에서 각종 공제를 빼고 남은 값","세금 계산의 출발 금액"],
+["tax","소득공제 vs 세액공제","세금을 매길 소득 자체를 줄이기 vs 계산된 세금에서 직접 빼기","할인 전 가격 깎기 vs 최종 금액에서 쿠폰 빼기"],
+["tax","연말정산","1년 동안 원천징수로 미리 낸 세금과 실제 내야 할 세금을 비교해 정산하는 것. 많이 냈으면 돌려받고 적게 냈으면 더 낸다","1년 세금 할부의 최종 정산"],
+["tax","결정세액 · 환급","최종적으로 내야 할 세금과, 미리 낸 돈이 더 많을 때 돌려받는 차액","정산서의 합계와 거스름돈"],
+["tax","신용카드 등 소득공제","총급여의 25%를 넘게 쓴 부분부터 공제. 체크카드·현금영수증이 신용카드보다 공제율이 높다","일정 문턱을 넘은 소비에 주는 혜택"],
+["tax","월세 세액공제","조건을 갖춘 무주택 근로자가 낸 월세 일부를 세금에서 빼주는 제도. 한도와 요건은 바뀔 수 있어 그해 기준을 확인한다","세입자 지원 쿠폰"],
+["tax","ISA (개인종합자산관리계좌)","한 계좌에서 예금·펀드·주식 등을 운용하고 일정 수익까지 비과세, 넘는 부분은 낮은 세율로 분리과세하는 절세 계좌. 2027년 국내 투자용 새 유형이 추진되고 있다","세금 혜택이 붙은 바구니"],
+["tax","연금저축 · IRP 세액공제","노후 대비 계좌에 넣은 돈 일부를 세금에서 빼줌. 연금으로 받으면 낮은 세율, 중도에 깨면 받은 혜택을 토해낸다","노후를 위해 묶어두는 대가로 받는 할인"],
+["tax","금융소득종합과세","이자·배당 소득이 연 2,000만 원을 넘으면 다른 소득과 합쳐 누진세율로 과세","금융 소득이 커지면 본 요금표로"],
+["tax","비과세 · 분리과세","세금을 아예 안 매김 / 다른 소득과 합치지 않고 정해진 세율로 따로 끝냄","면제 vs 별도 정산"],
+
+["invest","저축 vs 투자","원금이 지켜지는 대신 수익이 낮음 vs 원금 손실 가능성을 받아들이고 더 높은 수익을 기대함","안전한 보관함 vs 씨앗 뿌리기"],
+["invest","위험과 수익","더 높은 수익을 기대하려면 더 큰 위험을 져야 한다는 원칙. 위험 없이 높은 수익을 약속하면 의심부터 한다","높이 뛰려면 넘어질 각오"],
+["invest","변동성","가격이 오르내리는 폭. 클수록 단기간에 크게 벌거나 크게 잃을 수 있다","파도의 높이"],
+["invest","분산투자","여러 자산에 나눠 담아 한 곳의 실패가 전체를 무너뜨리지 않게 하는 것","달걀을 여러 바구니에"],
+["invest","복리와 72의 법칙","72를 연 수익률로 나누면 원금이 두 배 되는 대략의 햇수. 연 6%면 약 12년","눈덩이가 두 배 되는 시간"],
+["invest","유동성","필요할 때 손해 없이 빨리 현금으로 바꿀 수 있는 정도. 예금은 높고 부동산은 낮다","얼마나 빨리 돈이 되나"],
+["invest","레버리지","빚을 내서 투자 규모를 키우는 것. 수익뿐 아니라 손실도 같은 배수로 커진다","지렛대"],
+["invest","손실 회피 · 군중 심리","같은 크기라도 잃는 고통을 얻는 기쁨보다 크게 느끼는 경향과, 남들 따라 비쌀 때 사고 쌀 때 파는 경향","공포와 욕심의 시소"],
+["invest","확증 편향","믿고 싶은 정보만 골라 보고 반대 정보는 무시하는 경향","좋은 리뷰만 읽기"],
+["invest","금융 사기 신호","원금 보장 + 고수익 약속, 리딩방, '지금 아니면 기회 없다', 개인 계좌 입금 요구. 하나라도 보이면 멈춘다","너무 좋은 조건은 함정"],
+
+["stock","주식 · 주주","회사 소유권을 잘게 나눈 조각과 그 주인. 의결권과 배당을 받을 권리가 있다","회사 피자의 한 조각"],
+["stock","상장 · 코스피 · 코스닥","주식을 거래소에서 누구나 사고팔 수 있게 등록하는 것과, 한국의 대표 주식시장 두 곳","공개 시장에 가게 열기"],
+["stock","주가","사려는 사람과 팔려는 사람이 만나 정해지는 가격. 회사의 미래 이익에 대한 기대가 담긴다","기대가 매기는 가격표"],
+["stock","시가총액","주가 × 발행 주식 수. 시장이 매긴 회사 전체의 몸값","회사 전체의 가격"],
+["stock","배당 · 배당수익률","회사가 이익 일부를 주주에게 나눠주는 돈과, 주가 대비 그 비율","월세처럼 들어오는 몫"],
+["stock","PER · PBR","주가가 1주당 이익의 몇 배인지, 1주당 순자산의 몇 배인지. 비싼지 싼지 대략 비교하는 잣대","몇 년 치 이익을 주고 사나"],
+["stock","재무제표","손익계산서(얼마 벌었나), 재무상태표(무엇을 가졌고 빚은 얼마인가), 현금흐름표(실제 현금은 어떻게 돌았나)","회사의 건강검진표"],
+["stock","결제일 (T+2)","주식을 사고판 날로부터 2영업일 뒤에 실제로 돈과 주식이 주인 바뀜","주문 후 이틀 뒤 배송 완료"],
+["stock","자사주 소각","회사가 자기 주식을 사서 없애는 것. 남은 주식 한 주의 몫이 커진다","피자 조각 수를 줄여 한 조각을 키우기"],
+
+["etf","펀드","여러 사람의 돈을 모아 전문가(운용사)가 대신 투자하고 수익을 나누는 상품","공동 장보기"],
+["etf","지수 (코스피200 · S&P500)","여러 종목 가격을 묶어 시장 전체 흐름을 하나의 숫자로 나타낸 것","시장의 체온계"],
+["etf","ETF","지수를 따라가도록 만든 펀드를 주식처럼 거래소에서 바로 사고파는 상품","시장 전체를 담은 도시락 세트"],
+["etf","인덱스 vs 액티브","시장 평균을 그대로 따라가기 vs 시장을 이기려고 골라 담기. 장기적으로 액티브가 인덱스를 꾸준히 이기기는 쉽지 않다는 연구가 많다","정속 주행 vs 추월 시도"],
+["etf","운용보수 · 총보수","운용사가 매년 떼어가는 비용. 작아 보여도 오래 두면 수익 차이가 크게 벌어진다","매년 조금씩 새는 수도꼭지"],
+["etf","추적오차","ETF 수익률이 따라가려는 지수와 벌어지는 정도. 작을수록 잘 만든 ETF","원본과 복사본의 차이"],
+["etf","환노출 vs 환헤지 (H)","해외 자산 ETF에서 환율 변동을 그대로 받기 vs 막기. 이름에 (H)가 붙으면 보통 환헤지","환율 파도를 타느냐 방파제를 치느냐"],
+["etf","분배금","ETF가 가진 주식·채권에서 받은 배당·이자를 투자자에게 나눠주는 돈","공동 장보기의 남은 쿠폰 나누기"],
+["etf","국내 상장 vs 해외 상장 ETF 세금","국내 상장 해외주식형 ETF는 매매차익에 배당소득세(15.4%), 해외 직접 상장 ETF는 양도소득세(연 250만 원 공제 후 22%)가 일반적이다. 제도 변경 가능","같은 물건, 다른 계산대"],
+
+["asset","채권","정부·기업이 돈을 빌리며 발행하는 차용증. 정해진 이자를 주고 만기에 원금을 갚는다","이자 붙은 차용증"],
+["asset","금리와 채권 가격","금리가 오르면 이미 발행된 채권 값은 내리고, 금리가 내리면 오른다. 새 채권과 이자를 비교하기 때문","시소의 양 끝"],
+["asset","국채 · 회사채 · 신용등급","정부가 발행하면 국채, 기업이 발행하면 회사채. 갚을 능력을 매긴 신용등급이 낮을수록 이자가 높다","빌려주는 상대의 믿음 점수"],
+["asset","듀레이션","금리가 변할 때 채권 값이 얼마나 민감하게 움직이는지. 만기가 길수록 크게 흔들린다","긴 시소일수록 크게 흔들림"],
+["asset","금","이자는 없지만 불안할 때 찾는 대표 안전자산. 달러로 값이 매겨져 환율 영향도 받는다","오래된 피난처"],
+["asset","리츠 (REITs)","여러 사람 돈으로 부동산을 사서 임대료 수익을 나눠주는 회사·상품. 주식처럼 거래할 수 있다","건물을 조각내 나눠 갖기"],
+["asset","안전자산 vs 위험자산","가격이 비교적 안정적인 자산(국채, 예금, 금) vs 크게 오르내릴 수 있는 자산(주식, 원자재, 가상자산)","대피소와 놀이기구"],
+["asset","가상자산의 위험","가격 변동이 매우 크고, 예금자보호가 없으며, 사기·해킹 사례가 잦다. 과세 시점도 여러 차례 미뤄져 현황 확인이 필요하다","보호 장치 없는 롤러코스터"],
+
+["house","전세","큰 보증금을 맡기고 월세 없이 사는 방식. 계약이 끝나면 보증금을 돌려받는다","목돈을 맡기고 빌려 쓰기"],
+["house","월세 · 반전세","보증금을 적게 내고 매달 임대료를 냄 / 보증금과 월세를 섞음","보증금과 월 이용료의 조합"],
+["house","등기부등본","집의 주인, 대출(근저당), 압류 기록이 적힌 공식 서류. 계약 전 반드시 확인한다","집의 이력서"],
+["house","전입신고 · 확정일자","주소를 옮겨 신고하고 계약서에 날짜 도장을 받는 것. 보증금을 우선 돌려받을 권리의 기본이다","내 보증금에 번호표 받기"],
+["house","깡통전세 · 전세사기","집값이나 남은 가치가 보증금보다 낮아져 돌려받기 어려운 상황과, 이를 노린 사기","빈 껍데기 금고"],
+["house","전세보증금 반환보증","집주인이 보증금을 못 돌려주면 보증기관이 대신 주고 나중에 집주인에게 받아내는 보험","보증금 보험"],
+["house","주택청약종합저축 · 청약","새 아파트 분양에 신청할 자격과 순위를 쌓는 통장과, 그 신청 절차","새 집 줄서기 번호표"],
+["house","주택담보대출 · LTV","집을 담보로 빌리는 대출과, 집값 대비 대출 비율. LTV 한도가 정해져 있어 집값 전부를 빌릴 수는 없다","집을 맡기고 빌리는 돈"],
+["house","정책대출","정부가 지원하는 낮은 금리의 주택 구입·전세 대출. 소득·자산·무주택 요건이 있고 조건이 자주 바뀐다","조건 맞는 사람만 받는 할인 대출"],
+["house","취득세 · 보유세","집을 살 때 한 번 내는 세금과, 가지고 있는 동안 매년 내는 재산세·종합부동산세","입장료와 연회비"],
+
+["pension","연금 3층 구조","국민연금(기본) + 퇴직연금(직장) + 개인연금(스스로). 한 층만으로는 노후 생활비가 부족하기 쉽다","3층 집"],
+["pension","국민연금","소득의 일정 비율을 보험료로 내고 노후에 평생 연금으로 받는 공적연금. 직장인은 회사와 반씩 낸다","나라가 운영하는 평생 월급 적립"],
+["pension","소득대체율","가입 기간 평균 소득 대비 받게 될 연금액의 비율","은퇴 전 월급의 몇 %를 받나"],
+["pension","퇴직연금 DB형","회사가 운용을 책임지고, 퇴직 직전 평균임금 기준으로 정해진 금액을 받는 방식","결과가 정해진 적립"],
+["pension","퇴직연금 DC형","회사가 매년 일정액을 넣어주고, 운용은 내가 해서 결과도 내 책임인 방식","내가 굴리는 적립"],
+["pension","IRP (개인형 퇴직연금)","퇴직금을 받거나 스스로 추가로 넣을 수 있는 개인 퇴직 계좌. 넣은 돈은 세액공제 대상","내 이름의 퇴직금 저금통"],
+["pension","연금저축","개인이 가입하는 노후 대비 계좌. 펀드·ETF로 운용할 수 있고 세액공제 대상","스스로 쌓는 3층"],
+["pension","연금 수령 vs 일시금","나눠 받으면 낮은 연금소득세율, 한 번에 받거나 중도에 깨면 더 높은 세율이 붙는다","할부로 받을수록 덜 떼임"],
+
+["plan","순자산","가진 자산에서 빚을 뺀 값. 진짜 내 돈의 크기","집값이 아니라 집값 − 대출"],
+["plan","자산 배분","주식·채권·현금 등의 비중을 정하는 것. 장기 수익과 위험의 대부분을 결정한다는 분석이 많다","식단의 영양소 비율"],
+["plan","리밸런싱","정해둔 비중이 시장 움직임으로 틀어지면 원래대로 되돌리는 것. 자연스럽게 비싼 걸 팔고 싼 걸 사게 된다","기울어진 저울 맞추기"],
+["plan","목표별 계좌 (돈에 이름표)","비상금, 내 집, 노후처럼 목적별로 계좌를 나눠 섞이지 않게 관리","용도별 봉투 살림"],
+["plan","투자 기간과 위험 감내도","언제 쓸 돈인지, 얼마나 떨어져도 버틸 수 있는지에 따라 담을 자산이 달라진다. 1~2년 안에 쓸 돈은 위험자산에 두지 않는다","여행 경비로 주식 사지 않기"],
+["plan","적립식 투자","매달 같은 금액을 꾸준히 사는 방식. 비쌀 땐 적게, 쌀 땐 많이 사게 되어 평균 단가가 고르게 된다","매달 정해진 날 장보기"],
+["plan","TDF (타깃데이트펀드)","은퇴 예정 연도에 맞춰 시간이 갈수록 위험자산 비중을 자동으로 줄여주는 펀드","나이에 맞춰 자동 조절되는 식단"],
+["plan","보험의 역할","저축이 아니라 큰 사고의 비용을 넘기는 장치. 보장이 겹치거나 저축성으로 과하게 든 건 아닌지 점검한다","우산은 비 올 때 쓰는 것"]
+];
+const terms=T.map((r,i)=>({i,c:r[0],n:r[1],d:r[2],a:r[3]||"",me:false,w:r[5]||""}));
+const KEY="findict-known-v1";
+const tid=t=>"t-"+t.n.replace(/\+/g,"p").replace(/#/g,"sharp").replace(/[^0-9A-Za-z가-힣]/g,"");
+let known=new Set();
+try{const s=localStorage.getItem(KEY);if(s)known=new Set(JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let grp="all",cat="all",q="",onlyTodo=false;
+const $=id=>document.getElementById(id);
+const gOf=c=>G.find(g=>g.c.includes(c));
+const inScope=t=>(grp==="all"||gOf(t.c).id===grp)&&(cat==="all"||t.c===cat);
+function chips(){
+  const row1=[{id:"all",n:"전체",cnt:terms.length}].concat(G.map(g=>({id:g.id,n:g.n,cnt:terms.filter(t=>g.c.includes(t.c)).length})));
+  let html=`<div class="chips" role="group" aria-label="대분류">${row1.map(x=>`<button type="button" data-g="${x.id}" aria-pressed="${grp===x.id}">${esc(x.n)}<small>${x.cnt}</small></button>`).join("")}</div>`;
+  if(grp!=="all"){const g=G.find(x=>x.id===grp);
+    if(g.c.length>1)html+=`<div class="chips sub" role="group" aria-label="소분류"><button type="button" data-c="all" aria-pressed="${cat==="all"}">${esc(g.n)} 전체</button>${g.c.map(id=>{const c=C.find(x=>x.id===id);return `<button type="button" data-c="${id}" aria-pressed="${cat===id}">${esc(c.n)}<small>${terms.filter(t=>t.c===id).length}</small></button>`}).join("")}</div>`;}
+  $("chips").innerHTML=html;
+}
+function prog(){
+  const k=terms.filter(t=>known.has(tid(t))).length;
+  $("kn").textContent=k;$("tot").textContent=terms.length;
+  $("barFill").style.width=(terms.length?k/terms.length*100:0)+"%";
+}
+function card(t){
+  const id=tid(t),k=known.has(id);
+  return `<article class="t${t.me?" me":""}${k?" k":""}" id="${id}">
+<h4>${esc(t.n)}${t.me?'<span class="dot" aria-label="써본 것">●</span>':""}</h4>
+<label class="ck"><input type="checkbox" data-id="${id}"${k?" checked":""}>${k?"설명 가능":"3문장 OK?"}</label>
+<p class="d">${esc(t.d)}</p>${t.a?`<p class="a">${esc(t.a)}</p>`:""}${t.w?`<p class="w">${esc(t.w)}</p>`:""}</article>`;
+}
+function render(){
+  const qq=q.trim().toLowerCase();
+  const list=terms.filter(t=>inScope(t)&&(!onlyTodo||!known.has(tid(t)))&&(!qq||(t.n+" "+t.d+" "+t.a+" "+t.w).toLowerCase().includes(qq)));
+  if(!list.length){$("list").innerHTML=`<p class="empty">${onlyTodo&&!qq?"이 분류는 전부 설명할 수 있게 됐다. 다른 분류로 넘어가자.":"찾는 용어가 없다. 다른 말로 찾아보거나 분류를 '전체'로 바꿔보자."}</p>`;return}
+  $("list").innerHTML=G.filter(g=>list.some(t=>g.c.includes(t.c))).map(g=>{
+    const gAll=terms.filter(t=>g.c.includes(t.c)),gk=gAll.filter(t=>known.has(tid(t))).length;
+    return `<section class="big"><header class="bh"><h2>${esc(g.n)}</h2><span class="map">${esc(g.m)}</span><span class="cnt">${gk} / ${gAll.length}</span></header>`+
+    g.c.filter(cid=>list.some(t=>t.c===cid)).map(cid=>{
+      const c=C.find(x=>x.id===cid),ts=list.filter(t=>t.c===cid),all=terms.filter(t=>t.c===cid),kk=all.filter(t=>known.has(tid(t))).length;
+      return `<section class="grp"><header><h3>${esc(c.n)}</h3><span class="cnt">${kk} / ${all.length} 설명 가능</span></header><p class="gd">${esc(c.g)}</p><div class="grid">${ts.map(card).join("")}</div></section>`;
+    }).join("")+`</section>`;
+  }).join("");
+}
+function pick(){
+  const pool=terms.filter(t=>!known.has(tid(t))&&inScope(t));
+  const box=$("today");
+  if(!pool.length){box.innerHTML=`<span class="lab">오늘의 용어</span><p>이 분류는 전부 체크했다. 분류를 바꿔서 뽑아보자.</p>`;box.classList.add("on");return}
+  const t=pool[Math.floor(Math.random()*pool.length)],c=C.find(x=>x.id===t.c),g=gOf(t.c);
+  box.innerHTML=`<span class="lab">오늘의 용어 · ${esc(g.n)} › ${esc(c.n)}</span><b>${esc(t.n)}</b><p>${esc(t.d)}</p>${t.a?`<p class="an">비유 · ${esc(t.a)}</p>`:""}<div class="q">AI 없이 말해보기: ① 이게 뭐냐 ② 왜 필요하냐 ③ 내 업무 어디에 있냐</div>`;
+  box.classList.add("on");
+  const el=$(tid(t));if(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2500)}
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.g){grp=b.dataset.g;cat="all"}else if(b.dataset.c){cat=b.dataset.c}chips();render()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("todo").addEventListener("click",e=>{onlyTodo=!onlyTodo;e.currentTarget.setAttribute("aria-pressed",onlyTodo);render()});
+$("pick").addEventListener("click",pick);
+$("list").addEventListener("change",e=>{const c=e.target.closest("input[data-id]");if(!c)return;if(c.checked)known.add(c.dataset.id);else known.delete(c.dataset.id);save();prog();render()});
+const fromHash=()=>{const k=decodeURIComponent(location.hash.slice(1));if(G.some(g=>g.id===k)){grp=k;cat="all";chips();render();return true}return false};
+window.addEventListener("hashchange",fromHash);
+if(!fromHash()){chips();render()}
+prog();
+}</script>
+</body>
+</html>
